@@ -2,188 +2,336 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>House Hunt — Karl & Martin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>House Hunt — Karl &amp; Martin</title>
 <style>
   :root{
-    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
-    --txt:#e8ebf0; --muted:#9aa4b2; --accent:#5b8cff; --accent2:#7c5cff;
-    --good:#39d98a; --mid:#ffcf5c; --bad:#ff6b6b;
-    --tosee:#5b8cff; --seen:#c58cff; --short:#39d98a; --closing:#ffcf5c; --reject:#ff6b6b;
-    --radius:14px; --shadow:0 8px 30px rgba(0,0,0,.35);
+    --bg:#f7f7f7; --card:#ffffff; --card2:#fafafa;
+    --txt:#222222; --muted:#717171; --line:#ebebeb; --line2:#dddddd;
+    --primary:#ff385c; --primary2:#e11d48; --accent:#5b8cff;
+    --good:#12b76a; --mid:#f79009; --bad:#f04438;
+    --tosee:#3b82f6; --seen:#a855f7; --short:#12b76a; --closing:#f79009; --reject:#ef4444;
+    --radius:16px; --radius-lg:22px;
+    --shadow:0 6px 20px rgba(0,0,0,.08); --shadow-lg:0 18px 50px rgba(0,0,0,.18);
+    --safe-b:env(safe-area-inset-bottom,0px);
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent)}
-  button{font:inherit;cursor:pointer}
-  .wrap{max-width:1300px;margin:0 auto;padding:16px}
-  header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
-  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:18px}
-  .sub{color:var(--muted);font-size:12px;font-weight:500}
+  body{background:var(--bg);color:var(--txt);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji",sans-serif;
+    -webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;color:inherit}
+  img{-webkit-user-drag:none;user-select:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px 120px}
+
+  /* ---------- Header ---------- */
+  header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);
+    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);}
+  .topin{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;min-width:0}
+  .logo{width:36px;height:36px;border-radius:11px;flex:none;
+    background:linear-gradient(135deg,var(--primary),#ff7a45);display:grid;place-items:center;font-size:19px;
+    box-shadow:0 4px 14px rgba(255,56,92,.35)}
+  .brand .bt{display:flex;flex-direction:column;min-width:0}
+  .brand .bt b{line-height:1.15}
+  .sub{color:var(--muted);font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .spacer{flex:1}
-  .btn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-  .btn:hover{border-color:var(--accent)}
-  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff}
-  .btn.small{padding:5px 9px;font-size:13px}
-  .tabs{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--line)}
-  .tab{padding:7px 14px;border-radius:8px;color:var(--muted);border:none;background:transparent}
-  .tab.active{background:var(--panel2);color:var(--txt);box-shadow:var(--shadow)}
-  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--muted)}
-  .stat b{color:var(--txt);font-size:16px}
+  /* desktop tabs */
+  .tabs{display:none;gap:4px;background:var(--bg);padding:4px;border-radius:999px;border:1px solid var(--line)}
+  .tab{padding:8px 16px;border-radius:999px;color:var(--muted);border:none;background:transparent;font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px}
+  .tab.active{background:var(--card);color:var(--txt);box-shadow:var(--shadow)}
+  /* lang toggle */
+  .lang{display:flex;background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:3px;flex:none}
+  .lang button{padding:5px 11px;border:none;background:transparent;border-radius:999px;font-weight:700;font-size:13px;color:var(--muted)}
+  .lang button.on{background:var(--txt);color:#fff}
+  .iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--card);
+    display:grid;place-items:center;font-size:18px;flex:none}
+  .iconbtn:hover{box-shadow:var(--shadow)}
 
-  /* TABLE VIEW */
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
-  table{border-collapse:collapse;width:100%;min-width:900px}
-  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-  th{position:sticky;top:0;background:var(--panel2);z-index:2;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none}
-  th.crit{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;height:120px;vertical-align:bottom;padding:8px 4px}
-  tr.row:hover{background:#1b1f28}
-  td.name{white-space:normal;min-width:200px}
-  td.name b{display:block}
-  td.name .loc{color:var(--muted);font-size:12px}
-  .thumb{width:54px;height:40px;border-radius:7px;object-fit:cover;background:#0b0d11;border:1px solid var(--line);cursor:pointer;flex:none}
-  .namecell{display:flex;gap:10px;align-items:flex-start}
-  .drag{cursor:grab;color:var(--muted);padding:0 4px;font-size:16px}
-  .score-cell{text-align:center;cursor:pointer;font-variant-numeric:tabular-nums;min-width:34px}
-  .score-cell:hover{background:#232838}
-  .total{font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
-  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
-  .bar{height:6px;border-radius:4px;background:#2a2f3a;overflow:hidden;margin-top:4px}
+  /* ---------- Toolbar (desktop) ---------- */
+  .toolbar{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+  .btn{background:var(--card);border:1px solid var(--line2);color:var(--txt);padding:9px 15px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;font-size:14px}
+  .btn:hover{box-shadow:var(--shadow)}
+  .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+  .btn.primary:hover{background:var(--primary2)}
+  .btn.ghostdanger{color:var(--bad);border-color:#f4c7c3}
+  .btn.small{padding:6px 11px;font-size:13px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--muted)}
+  .stat b{color:var(--txt);font-size:15px}
+  .sectiontitle{font-size:22px;font-weight:800;margin:20px 2px 14px}
+
+  /* ---------- SWIPE / DISCOVER ---------- */
+  .deckwrap{padding:14px 0 0;display:flex;flex-direction:column;align-items:center}
+  .deck{position:relative;width:100%;max-width:460px;height:min(72vh,620px);margin:0 auto}
+  .swipecard{position:absolute;inset:0;background:var(--card);border-radius:var(--radius-lg);overflow:hidden;
+    box-shadow:var(--shadow-lg);display:flex;flex-direction:column;will-change:transform;touch-action:pan-y}
+  .swipecard .ph{flex:1;background:#eee center/cover no-repeat;position:relative;min-height:0}
+  .swipecard .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 34%,rgba(0,0,0,0) 60%)}
+  .swipecard .topline{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center}
+  .scorebadge{background:rgba(255,255,255,.95);color:var(--txt);border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:var(--shadow)}
+  .photocount{margin-left:auto;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+  .swipecard .info{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 20px;color:#fff}
+  .swipecard .info h3{margin:0 0 4px;font-size:23px;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .swipecard .info .loc{opacity:.95;font-size:14px;display:flex;align-items:center;gap:5px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .fact{background:rgba(255,255,255,.16);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.28);
+    padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600}
+  .stamp{position:absolute;top:34px;font-size:34px;font-weight:900;letter-spacing:2px;padding:6px 16px;border-radius:12px;
+    border:4px solid;opacity:0;transform:rotate(-14deg);pointer-events:none;text-transform:uppercase}
+  .stamp.like{left:20px;color:var(--good);border-color:var(--good);transform:rotate(-14deg)}
+  .stamp.nope{right:20px;color:var(--bad);border-color:var(--bad);transform:rotate(14deg)}
+  .deckbtns{display:flex;gap:16px;justify-content:center;align-items:center;margin:18px 0 4px}
+  .circle{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow);transition:transform .12s}
+  .circle:active{transform:scale(.9)}
+  .circle.big{width:66px;height:66px;font-size:28px}
+  .circle.nope{color:var(--bad)}
+  .circle.like{color:var(--good)}
+  .circle.info{color:var(--accent);font-style:italic;font-weight:800}
+  .circle.undo{color:var(--mid);width:48px;height:48px;font-size:20px}
+  .deckhint{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+  .deckempty{text-align:center;padding:50px 20px;color:var(--muted)}
+  .deckempty .big{font-size:52px;margin-bottom:8px}
+
+  /* ---------- CARDS / BROWSE ---------- */
+  .filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{border:1px solid var(--line2);background:var(--card);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--txt);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+  .chip.on{background:var(--txt);color:#fff;border-color:var(--txt)}
+  .cards{display:grid;grid-template-columns:1fr;gap:20px;padding-top:8px}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .12s}
+  .card:active{transform:scale(.99)}
+  .card .photo{aspect-ratio:20/13;background:#eee center/cover no-repeat;position:relative;border-radius:var(--radius)}
+  .card .photo .cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .card .photo .heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:17px}
+  .card .body{padding:12px 4px 6px}
+  .card .row1{display:flex;align-items:flex-start;gap:8px}
+  .card h3{margin:0;font-size:16px;font-weight:700;flex:1;line-height:1.3}
+  .card .sc{font-weight:800;display:flex;align-items:center;gap:4px;font-size:15px;white-space:nowrap}
+  .card .loc,.card .price{color:var(--muted);font-size:14.5px;margin-top:3px}
+  .card .price b{color:var(--txt);font-weight:700}
+  .card .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .pill .dot{width:7px;height:7px;border-radius:50%}
+  .notemark{color:var(--muted);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+
+  /* ---------- BOARD ---------- */
+  .board{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;overflow-x:auto;padding:14px 2px 8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+  .board::-webkit-scrollbar{height:8px}
+  .col{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:12px;scroll-snap-align:start;min-height:200px}
+  .col h4{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px;font-weight:800}
+  .col h4 .dot{width:10px;height:10px;border-radius:50%}
+  .col h4 .cnt{color:var(--muted);font-weight:600}
+  .col.dragover{outline:2px dashed var(--primary);outline-offset:-4px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .mini b{font-size:14.5px;display:block;padding-right:34px}
+  .mini .m{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .mini .sc{float:right;font-weight:800}
+
+  /* ---------- COMPARE / TABLE ---------- */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:820px}
+  th,td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{position:sticky;top:0;background:var(--card2);z-index:2;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;user-select:none;font-weight:700}
+  th.crit{writing-mode:vertical-rl;transform:rotate(180deg);height:118px;vertical-align:bottom;padding:8px 4px}
+  tr.row:hover{background:var(--card2)}
+  td.name{white-space:normal;min-width:210px}
+  td.name b{display:block;cursor:pointer}
+  td.name .loc{color:var(--muted);font-size:12.5px}
+  .thumb{width:58px;height:42px;border-radius:9px;object-fit:cover;background:#eee;border:1px solid var(--line);cursor:pointer;flex:none}
+  .namecell{display:flex;gap:11px;align-items:flex-start}
+  .drag{cursor:grab;color:var(--muted);padding:0 2px;font-size:16px}
+  .score-cell{text-align:center;cursor:pointer;font-variant-numeric:tabular-nums;min-width:34px;font-weight:600}
+  .score-cell:hover{background:var(--bg)}
+  .total{font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+  .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:5px;max-width:170px}
   .bar > i{display:block;height:100%}
-  tr.dragover td{box-shadow:inset 0 2px 0 var(--accent)}
+  tr.dragover td{box-shadow:inset 0 2px 0 var(--primary)}
 
-  /* CARD VIEW */
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-  .card .photo{height:170px;background:#0b0d11 center/cover no-repeat;position:relative;cursor:pointer}
-  .card .photo .cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:999px;font-size:12px}
-  .card .body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .card h3{margin:0;font-size:16px}
-  .card .meta{color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
-  .scorebig{display:flex;align-items:center;gap:10px}
-  .scorebig .num{font-size:26px;font-weight:800}
-  .card .foot{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+  /* ---------- Bottom nav (mobile) ---------- */
+  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    display:flex;padding:6px 4px calc(6px + var(--safe-b));justify-content:space-around}
+  .navitem{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+    color:var(--muted);font-size:10.5px;font-weight:600;padding:5px 2px;border-radius:12px}
+  .navitem .ic{font-size:21px;line-height:1}
+  .navitem.active{color:var(--primary)}
+  .fab{position:fixed;right:18px;bottom:calc(76px + var(--safe-b));z-index:44;width:56px;height:56px;border-radius:50%;
+    background:var(--primary);color:#fff;border:none;font-size:28px;box-shadow:0 10px 26px rgba(255,56,92,.5);display:grid;place-items:center}
+  .fab:active{transform:scale(.92)}
+  body.hidefab .fab{display:none}
 
-  /* BOARD VIEW */
-  .board{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;overflow-x:auto}
-  .col{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-height:120px}
-  .col h4{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:7px}
-  .col h4 .dot{width:9px;height:9px;border-radius:50%}
-  .col.dragover{border-color:var(--accent);background:#1b2030}
-  .mini{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px;cursor:grab}
-  .mini b{font-size:14px}
-  .mini .m{color:var(--muted);font-size:12px}
-  .mini .sc{float:right;font-weight:700}
-
-  /* MODAL */
-  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:24px;z-index:50;overflow:auto}
+  /* ---------- Modal / sheet ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:60}
   .overlay.open{display:flex}
-  .modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(640px,100%);box-shadow:var(--shadow)}
-  .modal .mhead{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-  .modal .mhead h3{margin:0;flex:1}
-  .modal .mbody{padding:16px;display:flex;flex-direction:column;gap:12px;max-height:70vh;overflow:auto}
-  .modal .mfoot{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
-  label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-  input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 10px;font:inherit}
-  textarea{resize:vertical;min-height:56px}
+  .modal{background:var(--card);border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:94vh;
+    display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:slideup .28s cubic-bezier(.16,1,.3,1)}
+  @keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .grab{width:38px;height:4px;border-radius:999px;background:var(--line2);margin:9px auto 2px}
+  .mhead{display:flex;align-items:center;padding:8px 18px 12px;border-bottom:1px solid var(--line)}
+  .mhead h3{margin:0;flex:1;font-size:18px;font-weight:800}
+  .mbody{padding:16px 18px;display:flex;flex-direction:column;gap:14px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .mfoot{padding:12px 18px calc(14px + var(--safe-b));border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+  .mfoot .btn{flex:1;justify-content:center}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line2);color:var(--txt);border-radius:11px;padding:11px 12px;font:inherit}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--txt)}
+  textarea{resize:vertical;min-height:62px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .close{background:none;border:none;color:var(--muted);font-size:22px;line-height:1}
-  .critrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
-  .critrow .cn{flex:1}
-  .critrow .cn small{display:block;color:var(--muted)}
-  .rate{display:flex;gap:4px}
-  .rate button{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
-  .rate button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .wsel{width:70px}
+  .close{background:none;border:none;color:var(--muted);font-size:26px;line-height:1;width:36px;height:36px;border-radius:50%}
+  .close:hover{background:var(--bg)}
+  .critrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .critrow .cn{flex:1;font-size:14px}
+  .critrow .cn small{display:block;color:var(--muted);font-size:11.5px}
+  .rate{display:flex;gap:5px}
+  .rate button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font-weight:700}
+  .rate button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .wsel{width:78px}
   .photos-edit{display:flex;gap:8px;flex-wrap:wrap}
-  .photos-edit .pe{position:relative}
-  .photos-edit img{width:70px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-  .photos-edit .x{position:absolute;top:-6px;right:-6px;background:var(--bad);border:none;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px}
-  .hint{color:var(--muted);font-size:12px}
-  .empty{text-align:center;color:var(--muted);padding:50px 20px}
+  .photos-edit img{width:74px;height:56px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+  .hint{color:var(--muted);font-size:12.5px}
+  .divider{border:none;border-top:1px solid var(--line);margin:2px 0}
+  .fieldlabel{font-size:14px;color:var(--txt);font-weight:700;margin-bottom:2px}
+  .notetabs{display:flex;gap:6px;margin-bottom:8px}
+  .notetab{flex:1;padding:9px;border-radius:11px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13.5px;color:var(--muted)}
+  .notetab.on{background:var(--txt);color:#fff;border-color:var(--txt)}
+  .menuitem{display:flex;align-items:center;gap:13px;padding:15px 6px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;width:100%;background:none;border-left:none;border-right:none;border-top:none;text-align:left}
+  .menuitem .mi{font-size:21px;width:26px;text-align:center}
+  .menuitem.danger{color:var(--bad)}
+  .menuitem small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+
   /* Lightbox */
-  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:80;flex-direction:column;gap:14px}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:90;flex-direction:column;gap:16px}
   .lightbox.open{display:flex}
-  .lightbox img{max-width:92vw;max-height:78vh;border-radius:10px}
-  .lightbox .nav{display:flex;gap:20px;align-items:center}
-  .lightbox .nav button{background:var(--panel2);border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px}
-  .lightbox .lbclose{position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:32px}
-  @media(max-width:720px){
-    .board{grid-template-columns:repeat(5,minmax(150px,1fr))}
-    th.crit{height:100px}
-    .brand{font-size:17px}
-    .hideMobile{display:none!important}
+  .lightbox img{max-width:94vw;max-height:76vh;border-radius:12px}
+  .lightbox .nav{display:flex;gap:22px;align-items:center;color:#fff}
+  .lightbox .nav button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px}
+  .lightbox .lbclose{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px;background:none;border:none;color:#fff;font-size:34px}
+
+  .empty{text-align:center;color:var(--muted);padding:60px 20px}
+  .empty .big{font-size:52px;margin-bottom:10px}
+  .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%) translateY(20px);
+    background:var(--txt);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
+    box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- Tablet / desktop ---------- */
+  @media(min-width:700px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .board{grid-auto-columns:minmax(220px,1fr);grid-template-columns:repeat(5,1fr);grid-auto-flow:row}
+    .overlay{align-items:center;padding:24px}
+    .modal{border-radius:20px}
+    .grab{display:none}
+  }
+  @media(min-width:980px){
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .tabs{display:flex}
+    .toolbar{display:flex}
+    .bottomnav,.fab{display:none}
+    .wrap{padding-bottom:40px}
+    .sub{font-size:12px}
+  }
+  @media(min-width:1240px){
+    .cards{grid-template-columns:repeat(4,1fr)}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">🏡</div><div>House Hunt<div class="sub">Karl &amp; Martin · pick the one that feels like home</div></div></div>
-    <div class="spacer"></div>
-    <div class="tabs">
-      <button class="tab active" data-view="table">Grid</button>
-      <button class="tab" data-view="cards">Cards</button>
-      <button class="tab" data-view="board">Board</button>
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <div class="logo">🏡</div>
+      <div class="bt"><b data-i18n="appName">House Hunt</b><span class="sub" data-i18n="tagline">Karl &amp; Martin</span></div>
     </div>
-  </header>
-
-  <div class="toolbar">
-    <button class="btn primary" id="addBtn">＋ Add listing</button>
-    <button class="btn" id="critBtn">⚙ Criteria &amp; weights</button>
     <div class="spacer"></div>
-    <div class="stat">Listings <b id="stCount">0</b></div>
-    <div class="stat hideMobile">Shortlisted <b id="stShort">0</b></div>
-    <button class="btn small" id="shareBtn">🔗 Share</button>
-    <button class="btn small" id="exportBtn">⬇ Export</button>
-    <button class="btn small" id="importBtn">⬆ Import</button>
+    <div class="tabs" id="deskTabs">
+      <button class="tab" data-view="swipe"><span>🔥</span><span data-i18n="nav.swipe">Swipe</span></button>
+      <button class="tab" data-view="cards"><span>🏘️</span><span data-i18n="nav.browse">Browse</span></button>
+      <button class="tab" data-view="table"><span>📊</span><span data-i18n="nav.compare">Compare</span></button>
+      <button class="tab" data-view="board"><span>🗂️</span><span data-i18n="nav.board">Board</span></button>
+    </div>
+    <div class="lang" id="langToggle">
+      <button data-lang="en">EN</button>
+      <button data-lang="cz">CZ</button>
+    </div>
+    <button class="iconbtn" id="menuBtn" title="Menu">☰</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button class="btn primary" id="addBtn">＋ <span data-i18n="add">Add listing</span></button>
+    <button class="btn" id="critBtn">⚙ <span data-i18n="criteria">Criteria &amp; weights</span></button>
+    <div class="spacer"></div>
+    <div class="stat"><span data-i18n="listings">Listings</span> <b id="stCount">0</b></div>
+    <div class="stat"><span data-i18n="shortlisted">Shortlisted</span> <b id="stShort">0</b></div>
+    <button class="btn small" id="shareBtn">🔗 <span data-i18n="share">Share</span></button>
+    <button class="btn small" id="exportBtn">⬇ <span data-i18n="export">Export</span></button>
+    <button class="btn small" id="importBtn">⬆ <span data-i18n="import">Import</span></button>
+    <button class="btn small ghostdanger" id="resetBtn">↺ <span data-i18n="reset">Reset</span></button>
   </div>
 
   <div id="view"></div>
 </div>
 
+<!-- Bottom nav (mobile) -->
+<nav class="bottomnav" id="bottomNav">
+  <button class="navitem" data-view="swipe"><span class="ic">🔥</span><span data-i18n="nav.swipe">Swipe</span></button>
+  <button class="navitem" data-view="cards"><span class="ic">🏘️</span><span data-i18n="nav.browse">Browse</span></button>
+  <button class="navitem" data-view="table"><span class="ic">📊</span><span data-i18n="nav.compare">Compare</span></button>
+  <button class="navitem" data-view="board"><span class="ic">🗂️</span><span data-i18n="nav.board">Board</span></button>
+</nav>
+<button class="fab" id="fab" title="Add">＋</button>
+
 <!-- Listing modal -->
 <div class="overlay" id="listingOverlay">
   <div class="modal">
-    <div class="mhead"><h3 id="lmTitle">Add listing</h3><button class="close" data-close>&times;</button></div>
+    <div class="grab"></div>
+    <div class="mhead"><h3 id="lmTitle" data-i18n="addTitle">Add listing</h3><button class="close" data-close>&times;</button></div>
     <div class="mbody">
-      <div><label>Name / title</label><input id="f_title" placeholder="e.g. Family house, Babice u Rosic"></div>
+      <div><label data-i18n="f.title">Name / title</label><input id="f_title"></div>
       <div class="grid2">
-        <div><label>Location</label><input id="f_loc" placeholder="Babice u Rosic, Zelená"></div>
-        <div><label>Link (sreality etc.)</label><input id="f_url" placeholder="https://..."></div>
+        <div><label data-i18n="f.loc">Location</label><input id="f_loc"></div>
+        <div><label data-i18n="f.url">Link (sreality etc.)</label><input id="f_url" placeholder="https://..."></div>
       </div>
       <div class="grid2">
-        <div><label>Price (rent)</label><input id="f_price" placeholder="e.g. 28 000 Kč/mo"></div>
-        <div><label>Size</label><input id="f_size" placeholder="e.g. 140 m² · 4+kk"></div>
+        <div><label data-i18n="f.price">Price (rent)</label><input id="f_price"></div>
+        <div><label data-i18n="f.size">Size</label><input id="f_size"></div>
       </div>
       <div>
-        <label>Photos — paste image URLs (one per line)</label>
-        <textarea id="f_photos" placeholder="Right-click a photo on the listing → Copy image address → paste here"></textarea>
+        <label data-i18n="f.photos">Photos — paste image URLs (one per line)</label>
+        <textarea id="f_photos"></textarea>
         <div class="photos-edit" id="photoPrev"></div>
       </div>
-      <div><label>Notes</label><textarea id="f_notes" placeholder="First impressions, questions to ask, viewing date..."></textarea></div>
-      <div><label>Status</label>
-        <select id="f_status"></select>
+      <div><label data-i18n="f.desc">Description</label><textarea id="f_desc"></textarea></div>
+      <hr class="divider">
+      <div class="fieldlabel" data-i18n="f.personalNotes">Personal notes</div>
+      <div class="notetabs">
+        <button class="notetab on" data-note="karl">Karl</button>
+        <button class="notetab" data-note="martin">Martin</button>
+      </div>
+      <textarea id="f_notes" style="min-height:90px"></textarea>
+      <hr class="divider">
+      <div><label data-i18n="f.status">Status</label><select id="f_status"></select></div>
+      <div class="grid2">
+        <div><label data-i18n="f.agency">Agency</label><input id="f_cagency"></div>
+        <div><label data-i18n="f.agent">Agent name</label><input id="f_cname"></div>
       </div>
       <div class="grid2">
-        <div><label>Agency</label><input id="f_cagency" placeholder="e.g. Century 21"></div>
-        <div><label>Agent name</label><input id="f_cname"></div>
+        <div><label data-i18n="f.phone">Phone</label><input id="f_cphone" placeholder="+420 ..."></div>
+        <div><label data-i18n="f.email">Email</label><input id="f_cemail"></div>
       </div>
-      <div class="grid2">
-        <div><label>Phone</label><input id="f_cphone" placeholder="+420 ..."></div>
-        <div><label>Email</label><input id="f_cemail" placeholder="agent@agency.cz"></div>
-      </div>
-      <hr style="border:none;border-top:1px solid var(--line);margin:4px 0">
-      <div><label style="font-size:13px;color:var(--txt);font-weight:600">Score it (tap 1–5, leave blank if unknown)</label></div>
+      <hr class="divider">
+      <div class="fieldlabel" data-i18n="f.scoreIt">Score it (tap 1–5, leave blank if unknown)</div>
       <div id="rateList"></div>
     </div>
     <div class="mfoot">
-      <button class="btn" id="deleteListing" style="margin-right:auto;color:var(--bad);display:none">Delete</button>
-      <button class="btn" data-close>Cancel</button>
-      <button class="btn primary" id="saveListing">Save</button>
+      <button class="btn ghostdanger" id="deleteListing" style="flex:none;display:none" data-i18n="delete">Delete</button>
+      <button class="btn primary" id="saveListing" data-i18n="save">Save</button>
     </div>
   </div>
 </div>
@@ -191,238 +339,579 @@
 <!-- Criteria modal -->
 <div class="overlay" id="critOverlay">
   <div class="modal">
-    <div class="mhead"><h3>Criteria &amp; weights</h3><button class="close" data-close>&times;</button></div>
+    <div class="grab"></div>
+    <div class="mhead"><h3 data-i18n="criteria">Criteria &amp; weights</h3><button class="close" data-close>&times;</button></div>
     <div class="mbody">
-      <p class="hint">Weight = how much a criterion matters (1 = nice-to-have, 3 = dealbreaker). The total score is a weighted average out of 100. Turn off any you don't care about.</p>
+      <p class="hint" data-i18n="critHint">Weight = how much a criterion matters. The total score is a weighted average out of 100.</p>
       <div id="critList"></div>
-      <div class="grid2" style="margin-top:8px">
-        <div><label>Add a criterion</label><input id="newCrit" placeholder="e.g. Home office, quiet street..."></div>
-        <div style="display:flex;align-items:flex-end"><button class="btn primary" id="addCrit" style="width:100%">＋ Add</button></div>
+      <div class="grid2" style="margin-top:8px;align-items:flex-end">
+        <div><label data-i18n="critAdd">Add a criterion</label><input id="newCrit"></div>
+        <button class="btn primary" id="addCrit">＋ <span data-i18n="add2">Add</span></button>
       </div>
     </div>
-    <div class="mfoot"><button class="btn primary" data-close>Done</button></div>
+    <div class="mfoot"><button class="btn primary" data-close data-i18n="done">Done</button></div>
   </div>
 </div>
 
 <!-- Import modal -->
 <div class="overlay" id="importOverlay">
   <div class="modal">
-    <div class="mhead"><h3>Import data</h3><button class="close" data-close>&times;</button></div>
+    <div class="grab"></div>
+    <div class="mhead"><h3 data-i18n="importTitle">Import data</h3><button class="close" data-close>&times;</button></div>
     <div class="mbody">
-      <p class="hint">Paste the exported text below (or a share link) to load Martin's / your list. This replaces the current list.</p>
-      <textarea id="importText" style="min-height:140px" placeholder="Paste exported JSON or share link here..."></textarea>
+      <p class="hint" data-i18n="importHint">Paste exported text or a share link. This replaces the current list.</p>
+      <textarea id="importText" style="min-height:150px"></textarea>
     </div>
-    <div class="mfoot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="doImport">Load it</button></div>
+    <div class="mfoot"><button class="btn" data-close data-i18n="cancel">Cancel</button><button class="btn primary" id="doImport" data-i18n="loadIt">Load it</button></div>
+  </div>
+</div>
+
+<!-- Menu sheet -->
+<div class="overlay" id="menuOverlay">
+  <div class="modal">
+    <div class="grab"></div>
+    <div class="mhead"><h3 data-i18n="menu">Menu</h3><button class="close" data-close>&times;</button></div>
+    <div class="mbody" style="gap:0">
+      <button class="menuitem" id="m_add"><span class="mi">＋</span><span data-i18n="add">Add listing</span></button>
+      <button class="menuitem" id="m_crit"><span class="mi">⚙</span><span data-i18n="criteria">Criteria &amp; weights</span></button>
+      <button class="menuitem" id="m_share"><span class="mi">🔗</span><span data-i18n="share">Share</span></button>
+      <button class="menuitem" id="m_export"><span class="mi">⬇</span><span data-i18n="export">Export</span></button>
+      <button class="menuitem" id="m_import"><span class="mi">⬆</span><span data-i18n="import">Import</span></button>
+      <button class="menuitem danger" id="m_reset"><span class="mi">↺</span><span><span data-i18n="resetFull">Reset everything</span><small data-i18n="resetSub">Restore the original list</small></span></button>
+    </div>
   </div>
 </div>
 
 <div class="lightbox" id="lightbox">
   <button class="lbclose" id="lbClose">&times;</button>
-  <img id="lbImg" src="">
-  <div class="nav"><button id="lbPrev">‹</button><span id="lbCount" class="hint"></span><button id="lbNext">›</button></div>
+  <img id="lbImg" src="" alt="">
+  <div class="nav"><button id="lbPrev">‹</button><span id="lbCount"></span><button id="lbNext">›</button></div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-/* ---------- Defaults ---------- */
-const STATUSES = [
-  {id:"tosee",  label:"To see",     color:"var(--tosee)"},
-  {id:"seen",   label:"Seen",       color:"var(--seen)"},
-  {id:"short",  label:"Shortlist",  color:"var(--short)"},
-  {id:"closing",label:"Closing",    color:"var(--closing)"},
-  {id:"reject", label:"Rejected",   color:"var(--reject)"},
+
+/* ============================================================
+   i18n
+============================================================ */
+const I18N = {
+  en:{
+    appName:"House Hunt", tagline:"Karl & Martin · find the one that feels like home",
+    "nav.swipe":"Swipe","nav.browse":"Browse","nav.compare":"Compare","nav.board":"Board",
+    add:"Add listing", add2:"Add", criteria:"Criteria & weights", listings:"Listings", shortlisted:"Shortlisted",
+    share:"Share", export:"Export", import:"Import", reset:"Reset", menu:"Menu",
+    resetFull:"Reset everything", resetSub:"Restore the original list",
+    addTitle:"Add listing", editTitle:"Edit listing",
+    "f.title":"Name / title","f.loc":"Location","f.url":"Link (sreality etc.)","f.price":"Price (rent)","f.size":"Size",
+    "f.photos":"Photos — paste image URLs (one per line)","f.desc":"Description","f.personalNotes":"Personal notes",
+    "f.status":"Status","f.agency":"Agency","f.agent":"Agent name","f.phone":"Phone","f.email":"Email",
+    "f.scoreIt":"Score it (tap 1–5, leave blank if unknown)",
+    delete:"Delete", save:"Save", done:"Done", cancel:"Cancel", loadIt:"Load it",
+    critHint:"Weight = how much a criterion matters (1 = nice-to-have, 3 = dealbreaker). The total score is a weighted average out of 100. Turn off any you don't care about.",
+    critAdd:"Add a criterion", importTitle:"Import data",
+    importHint:"Paste the exported text below (or a share link) to load the other person's list. This replaces the current list.",
+    weight:"weight", ratedOf:"rated", openScore:"Open / score", listing:"Listing", emailBtn:"Email",
+    all:"All", noteBy:"Notes", notePlaceholder:"First impressions, questions to ask, viewing date…",
+    descPlaceholder:"Rooms, condition, garden, transport…",
+    emptyTitle:"No listings yet", emptySub:"Tap ＋ to add one, or paste a link.",
+    deckDoneTitle:"You're all caught up!", deckDoneSub:"You've been through every listing to see. Check your shortlist in Browse.",
+    swipeHint:"Swipe right to shortlist · left to pass · tap ⓘ for details",
+    stampLike:"SHORTLIST", stampNope:"PASS",
+    confirmDelete:"Delete this listing?",
+    confirmReset:"Reset everything back to the original list? This erases all your edits, scores and notes.",
+    shareCopied:"Share link copied! Send it to the other person.", shareFail:"Copy this share link:",
+    imported:"Loaded {n} listings.", importErr:"Couldn't read that. Paste the exported text or a share link.",
+    confirmShared:"This link contains a shared house list. Load it? (replaces your current list)",
+    scoreLabel:"Score", added:"Shortlisted ♥", passed:"Passed", undone:"Undone", saved:"Saved", resetDone:"Reset done",
+    status:{tosee:"To see",seen:"Seen",short:"Shortlist",closing:"Closing",reject:"Rejected"},
+    crit:{
+      price:["Price & value","Value"], size:["Size & layout","Size"], loc:["Location & commute","Location"],
+      cond:["Condition & features","Condition"], home:["Feels like home / comfortable","Home feel"],
+      garden:["A place to garden","Garden"], exercise:["A place to exercise","Exercise"],
+      social:["A place for being social","Social"], park:["Can park","Parking"], grill:["Can smoke food & grill","Grill"],
+      pool:["A pool","Pool"], game:["A game room","Game rm"], train:["Near train / MHD","Transit"], grocery:["Near a grocery store","Grocery"]
+    }
+  },
+  cz:{
+    appName:"Hledání domova", tagline:"Karl & Martin · najdi ten, kde se cítíš doma",
+    "nav.swipe":"Vybírat","nav.browse":"Procházet","nav.compare":"Porovnat","nav.board":"Nástěnka",
+    add:"Přidat nabídku", add2:"Přidat", criteria:"Kritéria a váhy", listings:"Nabídky", shortlisted:"Užší výběr",
+    share:"Sdílet", export:"Export", import:"Import", reset:"Reset", menu:"Menu",
+    resetFull:"Resetovat vše", resetSub:"Obnovit původní seznam",
+    addTitle:"Přidat nabídku", editTitle:"Upravit nabídku",
+    "f.title":"Název","f.loc":"Lokalita","f.url":"Odkaz (sreality apod.)","f.price":"Cena (nájem)","f.size":"Velikost",
+    "f.photos":"Fotky — vlož URL obrázků (jedna na řádek)","f.desc":"Popis","f.personalNotes":"Osobní poznámky",
+    "f.status":"Stav","f.agency":"Realitka","f.agent":"Jméno makléře","f.phone":"Telefon","f.email":"E-mail",
+    "f.scoreIt":"Ohodnoť (klepni 1–5, nech prázdné pokud nevíš)",
+    delete:"Smazat", save:"Uložit", done:"Hotovo", cancel:"Zrušit", loadIt:"Načíst",
+    critHint:"Váha = jak moc kritérium záleží (1 = fajn mít, 3 = zásadní). Celkové skóre je vážený průměr do 100. Nepotřebná vypni.",
+    critAdd:"Přidat kritérium", importTitle:"Import dat",
+    importHint:"Vlož exportovaný text (nebo odkaz ke sdílení) a načti seznam toho druhého. Nahradí aktuální seznam.",
+    weight:"váha", ratedOf:"hodnoceno", openScore:"Otevřít / hodnotit", listing:"Nabídka", emailBtn:"E-mail",
+    all:"Vše", noteBy:"Poznámky", notePlaceholder:"První dojmy, otázky, termín prohlídky…",
+    descPlaceholder:"Pokoje, stav, zahrada, doprava…",
+    emptyTitle:"Zatím žádné nabídky", emptySub:"Klepni na ＋ a přidej nabídku, nebo vlož odkaz.",
+    deckDoneTitle:"Máš projeté všechno!", deckDoneSub:"Prošel jsi všechny nabídky k prohlídce. Užší výběr najdeš v sekci Procházet.",
+    swipeHint:"Doprava = užší výběr · doleva = zamítnout · klepni ⓘ pro detaily",
+    stampLike:"VÝBĚR", stampNope:"NE",
+    confirmDelete:"Smazat tuto nabídku?",
+    confirmReset:"Opravdu resetovat vše na původní seznam? Vymaže to všechny úpravy, hodnocení a poznámky.",
+    shareCopied:"Odkaz zkopírován! Pošli ho tomu druhému.", shareFail:"Zkopíruj tento odkaz:",
+    imported:"Načteno {n} nabídek.", importErr:"Nepovedlo se to načíst. Vlož exportovaný text nebo odkaz.",
+    confirmShared:"Tento odkaz obsahuje sdílený seznam domů. Načíst? (nahradí aktuální seznam)",
+    scoreLabel:"Skóre", added:"V užším výběru ♥", passed:"Zamítnuto", undone:"Vráceno", saved:"Uloženo", resetDone:"Resetováno",
+    status:{tosee:"K prohlídce",seen:"Prohlédnuto",short:"Užší výběr",closing:"Finišuje",reject:"Zamítnuto"},
+    crit:{
+      price:["Cena a hodnota","Cena"], size:["Velikost a dispozice","Velikost"], loc:["Lokalita a dojíždění","Lokalita"],
+      cond:["Stav a vybavení","Stav"], home:["Pocit domova / útulnost","Domov"],
+      garden:["Místo na zahradničení","Zahrada"], exercise:["Místo na cvičení","Cvičení"],
+      social:["Místo pro setkávání","Setkávání"], park:["Možnost parkování","Parkování"], grill:["Uzení a grilování","Gril"],
+      pool:["Bazén","Bazén"], game:["Herna","Herna"], train:["Blízko vlak / MHD","MHD"], grocery:["Blízko obchod s potravinami","Obchod"]
+    }
+  }
+};
+
+/* ============================================================
+   Defaults & seed
+============================================================ */
+const STATUS_IDS=["tosee","seen","short","closing","reject"];
+const STATUS_COLOR={tosee:"var(--tosee)",seen:"var(--seen)",short:"var(--short)",closing:"var(--closing)",reject:"var(--reject)"};
+const DEFAULT_CRITERIA=[
+  {id:"price",w:3,on:true},{id:"size",w:3,on:true},{id:"loc",w:3,on:true},{id:"cond",w:2,on:true},
+  {id:"home",w:3,on:true},{id:"garden",w:2,on:true},{id:"exercise",w:2,on:true},{id:"social",w:2,on:true},
+  {id:"park",w:2,on:true},{id:"grill",w:2,on:true},{id:"pool",w:1,on:true},{id:"game",w:1,on:true},
+  {id:"train",w:2,on:true},{id:"grocery",w:2,on:true}
 ];
-const DEFAULT_CRITERIA = [
-  {id:"price",  name:"Price & value",     short:"Value",   w:3, on:true},
-  {id:"size",   name:"Size & layout",     short:"Size",    w:3, on:true},
-  {id:"loc",    name:"Location & commute",short:"Location",w:3, on:true},
-  {id:"cond",   name:"Condition & features",short:"Condition",w:2,on:true},
-  {id:"home",   name:"Feels like home / comfortable",short:"Home feel",w:3,on:true},
-  {id:"garden", name:"A place to garden", short:"Garden",  w:2, on:true},
-  {id:"exercise",name:"A place to exercise",short:"Exercise",w:2,on:true},
-  {id:"social", name:"A place for being social",short:"Social",w:2,on:true},
-  {id:"park",   name:"Can park",          short:"Parking", w:2, on:true},
-  {id:"grill",  name:"Can smoke food & grill",short:"Grill",w:2,on:true},
-  {id:"pool",   name:"A pool",            short:"Pool",    w:1, on:true},
-  {id:"game",   name:"A game room",       short:"Game rm", w:1, on:true},
-  {id:"train",  name:"Near train / MHD",  short:"Transit", w:2, on:true},
-  {id:"grocery",name:"Near a grocery store",short:"Grocery",w:2,on:true},
-];
-const SEED = [
+const SEED=[
 {
-  title:"Bungalow — Babice u Rosic", loc:"Zelená, Babice u Rosic · 20 min SW of Brno",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/babice-u-rosic-babice-u-rosic-zelena/1071706188",
-  price:"40 000 Kč/mo (+5k services · 80k deposit · 45k commission)",
-  size:"110 m² · bungalow · 3 rooms · 594 m² land · built 2005",
-  notes:"Single-storey bungalow on a quiet dead-end street, forest 3 min walk. Living room w/ fireplace, 2 bedrooms, modern kitchen, home-office nook, bathroom w/ tub + shower. BONUS multifunction room = potential home gym / game room / studio, with direct garage access. Garden w/ mature fruit trees, raised beds, strawberry patch, wood terrace made for grilling, garden shed + cellar. Parking: garage + driveway + ~3 street spots. Very well insulated (cool summers w/o AC, cheap winters), gas boiler + fireplace. Move-in immediately. Energy class G. Train 540m · bus 500m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_E/kQMlcCt5zmUKhkKkeHB8E8g/4010.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"Century 21",name:"",phone:"",email:""},
+  title:{en:"Bungalow — Babice u Rosic",cz:"Bungalov — Babice u Rosic"},
+  loc:{en:"Zelená, Babice u Rosic · 20 min SW of Brno",cz:"Zelená, Babice u Rosic · 20 min JZ od Brna"},
+  price:{en:"40 000 Kč/mo (+5k services · 80k deposit · 45k commission)",cz:"40 000 Kč/měs (+5k služby · 80k kauce · 45k provize)"},
+  size:{en:"110 m² · bungalow · 3 rooms · 594 m² land · built 2005",cz:"110 m² · bungalov · 3 pokoje · pozemek 594 m² · postaveno 2005"},
+  desc:{en:"Single-storey bungalow on a quiet dead-end street, forest 3 min walk. Living room w/ fireplace, 2 bedrooms, modern kitchen, home-office nook, bathroom w/ tub + shower. BONUS multifunction room = potential home gym / game room / studio, with direct garage access. Garden w/ mature fruit trees, raised beds, strawberry patch, wood terrace made for grilling, garden shed + cellar. Parking: garage + driveway + ~3 street spots. Very well insulated (cool summers w/o AC, cheap winters), gas boiler + fireplace. Move-in immediately. Energy class G. Train 540m · bus 500m.",
+        cz:"Jednopodlažní bungalov v klidné slepé ulici, les 3 min pěšky. Obývací pokoj s krbem, 2 ložnice, moderní kuchyň, koutek pro home office, koupelna s vanou i sprchou. BONUS multifunkční místnost = potenciální domácí posilovna / herna / studio s přímým vstupem do garáže. Zahrada se vzrostlými ovocnými stromy, vyvýšenými záhony, jahodištěm, dřevěnou terasou jako stvořenou na grilování, kůlnou a sklepem. Parkování: garáž + příjezd + ~3 místa na ulici. Velmi dobře zateplené (chladná léta bez klimatizace, levné zimy), plynový kotel + krb. Nastěhování ihned. Energetická třída G. Vlak 540 m · autobus 500 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_E/kQMlcCt5zmUKhkKkeHB8E8g/4010.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"Century 21",name:"",phone:"",email:""},
   scores:{price:3,size:3,loc:3,cond:4,garden:5,park:5,grill:5,pool:1,game:5,train:4,grocery:4}
 },
 {
-  title:"Duplex w/ pool — Židlochovice", loc:"Brněnská, Židlochovice · village centre",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/zidlochovice-zidlochovice-brnenska/10084428",
-  price:"40 000 Kč/mo (+services · 2-month deposit · 1-month commission)",
-  size:"130 m² · 4+kk · 2 floors · 513 m² land",
-  notes:"Half of a duplex. Floor 1: hall, fitted kitchen + spacious living room, separate WC. Floor 2: bathroom (tub + shower + WC) and 3 separate bedrooms. Garage + garden with a POOL and seating area, outdoor shower & WC. Gas condensing boiler (+ solid-fuel boiler option), AC upstairs. Parking for 3. All utilities connected. Move-in immediately. Energy class G. Bus 275m · train 954m · playground 196m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qD_A/nO2CysqjGrCe62NMjAHIPxBc/3703.jpeg?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"Schmidt & Homola Reality",name:"",phone:"",email:""},
+  title:{en:"Duplex w/ pool — Židlochovice",cz:"Dvojdomek s bazénem — Židlochovice"},
+  loc:{en:"Brněnská, Židlochovice · village centre",cz:"Brněnská, Židlochovice · centrum obce"},
+  price:{en:"40 000 Kč/mo (+services · 2-month deposit · 1-month commission)",cz:"40 000 Kč/měs (+služby · kauce 2 měsíce · provize 1 měsíc)"},
+  size:{en:"130 m² · 4+kk · 2 floors · 513 m² land",cz:"130 m² · 4+kk · 2 podlaží · pozemek 513 m²"},
+  desc:{en:"Half of a duplex. Floor 1: hall, fitted kitchen + spacious living room, separate WC. Floor 2: bathroom (tub + shower + WC) and 3 separate bedrooms. Garage + garden with a POOL and seating area, outdoor shower & WC. Gas condensing boiler (+ solid-fuel boiler option), AC upstairs. Parking for 3. All utilities connected. Move-in immediately. Energy class G. Bus 275m · train 954m · playground 196m.",
+        cz:"Polovina dvojdomku. 1. podlaží: hala, vybavená kuchyň + prostorný obývací pokoj, samostatné WC. 2. podlaží: koupelna (vana + sprcha + WC) a 3 samostatné ložnice. Garáž + zahrada s BAZÉNEM a posezením, venkovní sprcha a WC. Plynový kondenzační kotel (+ možnost kotle na tuhá paliva), klimatizace v patře. Parkování pro 3. Všechny sítě zavedeny. Nastěhování ihned. Energetická třída G. Autobus 275 m · vlak 954 m · hřiště 196 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qD_A/nO2CysqjGrCe62NMjAHIPxBc/3703.jpeg?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"Schmidt & Homola Reality",name:"",phone:"",email:""},
   scores:{price:4,size:4,loc:3,cond:4,garden:3,park:5,grill:4,pool:5,game:2,train:4,grocery:4}
 },
 {
-  title:"Furnished house — Kuřim", loc:"Havlíčkova, Kuřim · train 120 m!",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/kurim-kurim-havlickova/3998584908",
-  price:"26 000 Kč/mo (+6k energy) — cheapest",
-  size:"107 m² · 3+1 · 2 floors · 190 m² land · fully furnished",
-  notes:"Fully furnished & move-in ready, no extra spend. Ground: entry hall, separate kitchen w/ pantry, bright living room facing garden, master bedroom, bathroom, WC, cellar. Upstairs: winter garden opening to a south-facing terrace, 2nd bedroom, attic storage. Garden w/ POOL + two garden sheds. Garage + covered parking. Gas boiler. Quiet, green, ~20 min to Brno. Train 120m · bus 166m · doctor 102m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qB_D/nCTUX1iX5BWZuTBX0IGtTXNf/39f8.png?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"",name:"David Janeček",phone:"",email:""},
+  title:{en:"Furnished house — Kuřim",cz:"Zařízený dům — Kuřim"},
+  loc:{en:"Havlíčkova, Kuřim · train 120 m!",cz:"Havlíčkova, Kuřim · vlak 120 m!"},
+  price:{en:"26 000 Kč/mo (+6k energy) — cheapest",cz:"26 000 Kč/měs (+6k energie) — nejlevnější"},
+  size:{en:"107 m² · 3+1 · 2 floors · 190 m² land · fully furnished",cz:"107 m² · 3+1 · 2 podlaží · pozemek 190 m² · plně zařízeno"},
+  desc:{en:"Fully furnished & move-in ready, no extra spend. Ground: entry hall, separate kitchen w/ pantry, bright living room facing garden, master bedroom, bathroom, WC, cellar. Upstairs: winter garden opening to a south-facing terrace, 2nd bedroom, attic storage. Garden w/ POOL + two garden sheds. Garage + covered parking. Gas boiler. Quiet, green, ~20 min to Brno. Train 120m · bus 166m · doctor 102m.",
+        cz:"Plně zařízeno a připraveno k nastěhování, žádné výdaje navíc. Přízemí: vstupní hala, samostatná kuchyň se spíží, světlý obývací pokoj do zahrady, hlavní ložnice, koupelna, WC, sklep. Patro: zimní zahrada s výstupem na jižní terasu, druhá ložnice, půdní úložný prostor. Zahrada s BAZÉNEM + dvě kůlny. Garáž + krytý stání. Plynový kotel. Klidná, zelená lokalita, ~20 min do Brna. Vlak 120 m · autobus 166 m · lékař 102 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qB_D/nCTUX1iX5BWZuTBX0IGtTXNf/39f8.png?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"",name:"David Janeček",phone:"",email:""},
   scores:{price:5,size:3,loc:4,cond:4,garden:3,park:5,grill:4,pool:4,game:2,train:5,grocery:4}
 },
 {
-  title:"Renovated townhouse — Brno-Židenice", loc:"Dykova, Brno-Židenice · in the city",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/brno-zidenice-dykova/2911563852",
-  price:"55 000 Kč/mo (+utilities) — priciest",
-  size:"316 m² · 5+1 · multi-storey · 181 m² land",
-  notes:"Fully renovated and the biggest of the set. Top floor: master bedroom, dressing room, ensuite (shower + tub + WC). Middle: 2 kids' rooms, study, 2nd bathroom. Ground: living room, dining, separate kitchen, WC. Basement: technical + laundry. Heat pump (economical). Urban Židenice with tram at the door. Available from November. Note: only a 'parking space' (urban) and a small 181m² lot = little garden. Energy class G. Agent rated 4.9/5 (156).",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_C/nO2CysqjGrScbvKxqG57t82/4372.jpeg?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"Coloseum Nemovitosti",name:"",phone:"",email:""},
+  title:{en:"Renovated townhouse — Brno-Židenice",cz:"Rekonstruovaný řadový dům — Brno-Židenice"},
+  loc:{en:"Dykova, Brno-Židenice · in the city",cz:"Dykova, Brno-Židenice · přímo ve městě"},
+  price:{en:"55 000 Kč/mo (+utilities) — priciest",cz:"55 000 Kč/měs (+energie) — nejdražší"},
+  size:{en:"316 m² · 5+1 · multi-storey · 181 m² land",cz:"316 m² · 5+1 · více podlaží · pozemek 181 m²"},
+  desc:{en:"Fully renovated and the biggest of the set. Top floor: master bedroom, dressing room, ensuite (shower + tub + WC). Middle: 2 kids' rooms, study, 2nd bathroom. Ground: living room, dining, separate kitchen, WC. Basement: technical + laundry. Heat pump (economical). Urban Židenice with tram at the door. Available from November. Note: only a 'parking space' (urban) and a small 181m² lot = little garden. Energy class G. Agent rated 4.9/5 (156).",
+        cz:"Kompletně rekonstruovaný a největší ze všech. Nejvyšší patro: hlavní ložnice, šatna, vlastní koupelna (sprcha + vana + WC). Prostřední: 2 dětské pokoje, pracovna, druhá koupelna. Přízemí: obývací pokoj, jídelna, samostatná kuchyň, WC. Suterén: technická místnost + prádelna. Tepelné čerpadlo (úsporné). Městské Židenice s tramvají u dveří. K dispozici od listopadu. Pozn.: jen „parkovací stání“ (městské) a malý pozemek 181 m² = málo zahrady. Energetická třída G. Makléř hodnocen 4,9/5 (156)."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_C/nO2CysqjGrScbvKxqG57t82/4372.jpeg?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"Coloseum Nemovitosti",name:"",phone:"",email:""},
   scores:{price:3,size:5,loc:5,cond:4,garden:2,park:2,grill:4,pool:1,game:2,train:5,grocery:5}
 },
 {
-  title:"Terraced house — Praha, Nové Město", loc:"Horská, Praha 2 · by Folimanka park, Vyšehrad views",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/praha-nove-mesto-horska/2029690956",
-  price:"55 000 Kč/mo (+2.3k services · electricity+gas on tenant · 1-month commission +VAT)",
-  size:"140 m² · 4+kk · 3 floors · 154 m² land",
-  notes:"Unfurnished, built into a slope over three levels, right by Folimanka park with Vyšehrad views. Main level: open-plan space with big windows, AC, balcony, fitted kitchen, living area, WC. Mid: open gallery w/ skylight, bathroom w/ shower, WC. Lower: 3 separate bedrooms each w/ EN-SUITE bathroom, laundry, garden access. Two gardens + a terrace. No parking mentioned. Central Prague. Energy class G. Move-in immediately. Agent rated 3.5/5 (58). Tram 284m · bus 151m · metro 608m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_C/nO2CysqjGrBgjUXMgwG7HA8q/de93.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"",name:"",phone:"",email:""},
+  title:{en:"Terraced house — Praha, Nové Město",cz:"Řadový dům — Praha, Nové Město"},
+  loc:{en:"Horská, Praha 2 · by Folimanka park, Vyšehrad views",cz:"Horská, Praha 2 · u parku Folimanka, výhledy na Vyšehrad"},
+  price:{en:"55 000 Kč/mo (+2.3k services · electricity+gas on tenant · 1-month commission +VAT)",cz:"55 000 Kč/měs (+2,3k služby · elektřina+plyn na nájemci · provize 1 měsíc +DPH)"},
+  size:{en:"140 m² · 4+kk · 3 floors · 154 m² land",cz:"140 m² · 4+kk · 3 podlaží · pozemek 154 m²"},
+  desc:{en:"Unfurnished, built into a slope over three levels, right by Folimanka park with Vyšehrad views. Main level: open-plan space with big windows, AC, balcony, fitted kitchen, living area, WC. Mid: open gallery w/ skylight, bathroom w/ shower, WC. Lower: 3 separate bedrooms each w/ EN-SUITE bathroom, laundry, garden access. Two gardens + a terrace. No parking mentioned. Central Prague. Energy class G. Move-in immediately. Agent rated 3.5/5 (58). Tram 284m · bus 151m · metro 608m.",
+        cz:"Nezařízeno, vestavěno do svahu přes tři úrovně, hned u parku Folimanka s výhledy na Vyšehrad. Hlavní úroveň: otevřený prostor s velkými okny, klimatizace, balkon, vybavená kuchyň, obývací část, WC. Střed: otevřená galerie se střešním oknem, koupelna se sprchou, WC. Spodní: 3 samostatné ložnice, každá s VLASTNÍ koupelnou, prádelna, vstup do zahrady. Dvě zahrady + terasa. Parkování neuvedeno. Centrum Prahy. Energetická třída G. Nastěhování ihned. Makléř hodnocen 3,5/5 (58). Tramvaj 284 m · autobus 151 m · metro 608 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_C/nO2CysqjGrBgjUXMgwG7HA8q/de93.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"",name:"",phone:"",email:""},
   scores:{price:3,size:4,loc:5,cond:4,garden:3,park:1,grill:3,pool:1,game:2,train:5,grocery:3}
 },
 {
-  title:"New villa (energy B) — Praha, Klánovice", loc:"U trativodu, Praha 9 · quiet, near nature",
   url:"https://www.sreality.cz/detail/pronajem/dum/vila/praha-klanovice-u-trativodu/51737420",
-  price:"49 000 Kč/mo",
-  size:"146 m² · 5+kk · new build · 260 m² land · energy class B",
-  notes:"Brand-new modern villa, still being finished. Designer kitchen flows into living room w/ French doors to a garden ringed by mature trees; bathroom + study on this floor. Upstairs: master bedroom w/ French windows + garden views, 2nd bathroom w/ shower, 2 more rooms. Underfloor heating + HEAT PUMP, wood/parquet floors. Energy class B (59.7 kWh/m² — by far the cheapest to run of the set). Parking for 2 cars. ~30–40 min to centre, train stop walkable, Černý Most shopping nearby. Move-in immediately. Train 100m · convenience store 84m · bus 206m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_A/kQMlcCt5zmEA35RCqOGx4Vz7/7d09.jpeg?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"",name:"",phone:"",email:""},
+  title:{en:"New villa (energy B) — Praha, Klánovice",cz:"Nová vila (energ. B) — Praha, Klánovice"},
+  loc:{en:"U trativodu, Praha 9 · quiet, near nature",cz:"U trativodu, Praha 9 · klid, blízko přírody"},
+  price:{en:"49 000 Kč/mo",cz:"49 000 Kč/měs"},
+  size:{en:"146 m² · 5+kk · new build · 260 m² land · energy class B",cz:"146 m² · 5+kk · novostavba · pozemek 260 m² · energ. třída B"},
+  desc:{en:"Brand-new modern villa, still being finished. Designer kitchen flows into living room w/ French doors to a garden ringed by mature trees; bathroom + study on this floor. Upstairs: master bedroom w/ French windows + garden views, 2nd bathroom w/ shower, 2 more rooms. Underfloor heating + HEAT PUMP, wood/parquet floors. Energy class B (59.7 kWh/m² — by far the cheapest to run of the set). Parking for 2 cars. ~30–40 min to centre, train stop walkable, Černý Most shopping nearby. Move-in immediately. Train 100m · convenience store 84m · bus 206m.",
+        cz:"Zcela nová moderní vila, ještě se dokončuje. Designová kuchyň přechází do obývacího pokoje s francouzskými dveřmi do zahrady obklopené vzrostlými stromy; koupelna + pracovna v tomto podlaží. Patro: hlavní ložnice s francouzskými okny a výhledem do zahrady, druhá koupelna se sprchou, 2 další pokoje. Podlahové vytápění + TEPELNÉ ČERPADLO, dřevěné/parketové podlahy. Energetická třída B (59,7 kWh/m² — zdaleka nejlevnější provoz). Parkování pro 2 auta. ~30–40 min do centra, vlak pěšky, obchody Černý Most poblíž. Nastěhování ihned. Vlak 100 m · večerka 84 m · autobus 206 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_A/kQMlcCt5zmEA35RCqOGx4Vz7/7d09.jpeg?fl=res,2200,2200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"",name:"",phone:"",email:""},
   scores:{price:4,size:5,loc:4,cond:5,garden:4,park:5,grill:4,pool:1,game:2,train:5,grocery:5}
 },
 {
-  title:"Renovated half-house + big garden — Praha, Radotín", loc:"Jaspisová, Praha 5 · forest, river, cycle paths",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/praha-radotin-jaspisova/261324876",
-  price:"48 000 Kč/mo — NO commission (−3k/mo while other half is renovated next year)",
-  size:"100 m² · 4 rooms · 3 floors + basement · 426 m² land · 300 m² garden",
-  notes:"Newly renovated half of a family house, unfurnished (built-in kitchen incl. induction, dishwasher, hood stay). Ground: kitchen + living w/ FIREPLACE, direct access to a terrace (being finished, pergola + storage coming) and a newly sown 300 m² garden w/ a WELL for irrigation. Upstairs: bedroom + child/study room + attic usable as playroom/study. Bathroom w/ shower, separate laundry, 13 m² cellar w/ gas boiler. Forests, cycle paths, Berounka river, public pool & biotope nearby; Smíchov a few min by train. NO agency commission. Deposit 2 months. Energy G. English OK. Note: other half renovated next year (some disruption). Convenience store 118m · train 312m · bus 211m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_C/nO2CysqjGrCP7qOKTjG40xlG/4100.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"",name:"",phone:"",email:""},
+  title:{en:"Renovated half-house + big garden — Praha, Radotín",cz:"Rekonstruovaná půlka domu + velká zahrada — Praha, Radotín"},
+  loc:{en:"Jaspisová, Praha 5 · forest, river, cycle paths",cz:"Jaspisová, Praha 5 · les, řeka, cyklostezky"},
+  price:{en:"48 000 Kč/mo — NO commission (−3k/mo while other half is renovated next year)",cz:"48 000 Kč/měs — BEZ provize (−3k/měs než se příští rok rekonstruuje druhá půlka)"},
+  size:{en:"100 m² · 4 rooms · 3 floors + basement · 426 m² land · 300 m² garden",cz:"100 m² · 4 pokoje · 3 podlaží + suterén · pozemek 426 m² · zahrada 300 m²"},
+  desc:{en:"Newly renovated half of a family house, unfurnished (built-in kitchen incl. induction, dishwasher, hood stay). Ground: kitchen + living w/ FIREPLACE, direct access to a terrace (being finished, pergola + storage coming) and a newly sown 300 m² garden w/ a WELL for irrigation. Upstairs: bedroom + child/study room + attic usable as playroom/study. Bathroom w/ shower, separate laundry, 13 m² cellar w/ gas boiler. Forests, cycle paths, Berounka river, public pool & biotope nearby; Smíchov a few min by train. NO agency commission. Deposit 2 months. Energy G. English OK. Note: other half renovated next year (some disruption). Convenience store 118m · train 312m · bus 211m.",
+        cz:"Nově rekonstruovaná polovina rodinného domu, nezařízená (vestavěná kuchyň vč. indukce, myčka, digestoř zůstávají). Přízemí: kuchyň + obývací pokoj s KRBEM, přímý vstup na terasu (dokončuje se, chystá se pergola + úložiště) a čerstvě osetou zahradu 300 m² se STUDNOU na zálivku. Patro: ložnice + dětský/pracovní pokoj + půda využitelná jako herna/pracovna. Koupelna se sprchou, samostatná prádelna, sklep 13 m² s plynovým kotlem. Lesy, cyklostezky, řeka Berounka, veřejný bazén a biotop poblíž; Smíchov pár minut vlakem. BEZ provize. Kauce 2 měsíce. Energ. G. Angličtina OK. Pozn.: druhá půlka se příští rok rekonstruuje (možné rušení). Večerka 118 m · vlak 312 m · autobus 211 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_C/nO2CysqjGrCP7qOKTjG40xlG/4100.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"",name:"",phone:"",email:""},
   scores:{price:4,size:3,loc:4,cond:4,garden:5,park:1,grill:4,pool:3,game:4,train:5,grocery:5}
 },
 {
-  title:"Renovated house — Praha, Strašnice", loc:"U Trati, Praha 10 · quiet street",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/praha-strasnice-u-trati/3438669900",
-  price:"39 000 Kč/mo (+7.3k energy/services · 50k refundable deposit)",
-  size:"120 m² · 3 rooms · 2 floors · 221 m² land",
-  notes:"Fully renovated over two floors, move-in ready. Floor 1: bright living room + kitchen, separate WC, bathroom w/ tub. Floor 2: two separate bedrooms, 2nd bathroom w/ shower + WC. Gas boiler. Quiet street, lots of privacy. No garden or parking called out. Landlord selects the tenant. Energy G. Agent rated 4/5 (17). Tram 377m · metro 694m · bus 430m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_E/kQMlcCt5zmCCIyqRTnHEvSqw/7c90.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"",name:"",phone:"",email:""},
+  title:{en:"Renovated house — Praha, Strašnice",cz:"Rekonstruovaný dům — Praha, Strašnice"},
+  loc:{en:"U Trati, Praha 10 · quiet street",cz:"U Trati, Praha 10 · klidná ulice"},
+  price:{en:"39 000 Kč/mo (+7.3k energy/services · 50k refundable deposit)",cz:"39 000 Kč/měs (+7,3k energie/služby · vratná kauce 50k)"},
+  size:{en:"120 m² · 3 rooms · 2 floors · 221 m² land",cz:"120 m² · 3 pokoje · 2 podlaží · pozemek 221 m²"},
+  desc:{en:"Fully renovated over two floors, move-in ready. Floor 1: bright living room + kitchen, separate WC, bathroom w/ tub. Floor 2: two separate bedrooms, 2nd bathroom w/ shower + WC. Gas boiler. Quiet street, lots of privacy. No garden or parking called out. Landlord selects the tenant. Energy G. Agent rated 4/5 (17). Tram 377m · metro 694m · bus 430m.",
+        cz:"Kompletně rekonstruovaný přes dvě podlaží, připraven k nastěhování. 1. podlaží: světlý obývací pokoj + kuchyň, samostatné WC, koupelna s vanou. 2. podlaží: dvě samostatné ložnice, druhá koupelna se sprchou + WC. Plynový kotel. Klidná ulice, hodně soukromí. Zahrada ani parkování neuvedeny. Nájemce vybírá majitel. Energ. G. Makléř hodnocen 4/5 (17). Tramvaj 377 m · metro 694 m · autobus 430 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qC_E/kQMlcCt5zmCCIyqRTnHEvSqw/7c90.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"",name:"",phone:"",email:""},
   scores:{price:4,size:4,loc:4,cond:4,garden:2,park:1,grill:2,pool:1,game:2,train:5,grocery:2}
 },
 {
-  title:"Terraced house (cheapest) — Praha, Modřany", loc:"Hájenská, Praha 4 · by Kaufland & Lidl",
   url:"https://www.sreality.cz/detail/pronajem/dum/rodinny/praha-modrany-hajenska/4221997132",
-  price:"34 990 Kč/mo (+5.5k fees · 36k deposit · 35 990 +VAT reservation · +commission) — cheapest",
-  size:"83 m² · 3+kk · 283 m² land · energy class D",
-  notes:"Terraced house, completely renovated in 2026, partially furnished. Own garden (ideal size) + spacious terrace for GRILLING + a PARKING space on the property. Ground: open living + kitchen w/ built-in dishwasher, washer, fridge; separate WC; terrace/garden access. Upstairs: 2 rooms (23 + 10 m²), bathroom w/ shower + WC. New windows, 10 m² cellar, attic. Kaufland + Lidl within walking distance. Energy class D (cheaper to run than the G houses). Move-in from 1 June 2026. 3D tour available. Bus 102m · convenience 203m · shop 456m.",
-  photos:["https://d18-a.sdn.cz/d_18/c_img_qD_B/kQMlcCt5zmBDkXanALHIV0bF/3795.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"], status:"tosee",
-  contact:{agency:"",name:"",phone:"",email:""},
+  title:{en:"Terraced house (cheapest) — Praha, Modřany",cz:"Řadový dům (nejlevnější) — Praha, Modřany"},
+  loc:{en:"Hájenská, Praha 4 · by Kaufland & Lidl",cz:"Hájenská, Praha 4 · u Kauflandu a Lidlu"},
+  price:{en:"34 990 Kč/mo (+5.5k fees · 36k deposit · 35 990 +VAT reservation · +commission) — cheapest",cz:"34 990 Kč/měs (+5,5k poplatky · 36k kauce · rezervace 35 990 +DPH · +provize) — nejlevnější"},
+  size:{en:"83 m² · 3+kk · 283 m² land · energy class D",cz:"83 m² · 3+kk · pozemek 283 m² · energ. třída D"},
+  desc:{en:"Terraced house, completely renovated in 2026, partially furnished. Own garden (ideal size) + spacious terrace for GRILLING + a PARKING space on the property. Ground: open living + kitchen w/ built-in dishwasher, washer, fridge; separate WC; terrace/garden access. Upstairs: 2 rooms (23 + 10 m²), bathroom w/ shower + WC. New windows, 10 m² cellar, attic. Kaufland + Lidl within walking distance. Energy class D (cheaper to run than the G houses). Move-in from 1 June 2026. 3D tour available. Bus 102m · convenience 203m · shop 456m.",
+        cz:"Řadový dům, kompletně rekonstruovaný v roce 2026, částečně zařízený. Vlastní zahrada (ideální velikost) + prostorná terasa na GRILOVÁNÍ + PARKOVACÍ stání na pozemku. Přízemí: otevřený obývací pokoj + kuchyň s vestavěnou myčkou, pračkou, ledničkou; samostatné WC; vstup na terasu/zahradu. Patro: 2 pokoje (23 + 10 m²), koupelna se sprchou + WC. Nová okna, sklep 10 m², půda. Kaufland + Lidl v docházkové vzdálenosti. Energetická třída D (levnější provoz než domy třídy G). Nastěhování od 1. června 2026. K dispozici 3D prohlídka. Autobus 102 m · večerka 203 m · obchod 456 m."},
+  photos:["https://d18-a.sdn.cz/d_18/c_img_qD_B/kQMlcCt5zmBDkXanALHIV0bF/3795.jpeg?fl=res,1200,1200,1|wrm,/watermark/sreality.png,10|shr,,20|webp,80"],
+  status:"tosee", contact:{agency:"",name:"",phone:"",email:""},
   scores:{price:5,size:2,loc:4,cond:4,garden:3,park:3,grill:4,pool:1,game:2,train:4,grocery:5}
 }
 ];
 
-/* ---------- State ---------- */
-let state = load() || {criteria:clone(DEFAULT_CRITERIA), listings:[], view:"table", sort:"total", seededUrls:[]};
-if(!state.criteria) state.criteria = clone(DEFAULT_CRITERIA);
-if(!state.listings) state.listings = [];
-if(!state.seededUrls) state.seededUrls = [];
-// Merge in any new seeded listings by URL (won't duplicate or clobber your edits/scores)
-SEED.forEach(s=>{
-  const existing = state.listings.find(l=>l.url===s.url);
-  if(existing){
-    const isStub = (!existing.price && Object.keys(existing.scores||{}).length===0);
-    if(isStub) Object.assign(existing, clone(s), {id:existing.id, status:existing.status, photos:existing.photos});
-    if((!existing.photos || existing.photos.length===0) && s.photos && s.photos.length) existing.photos = clone(s.photos);
-    if(!existing.contact && s.contact) existing.contact = clone(s.contact);
-    if(!state.seededUrls.includes(s.url)) state.seededUrls.push(s.url);
-  } else if(!state.seededUrls.includes(s.url)){
-    state.listings.push(Object.assign({}, clone(s), {id:uid()}));
-    state.seededUrls.push(s.url);
-  }
-});
-
-/* ---------- Helpers ---------- */
+/* ============================================================
+   Helpers
+============================================================ */
 function uid(){return Math.random().toString(36).slice(2,9)}
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function $(s,r=document){return r.querySelector(s)}
 function $$(s,r=document){return[...r.querySelectorAll(s)]}
-function save(){localStorage.setItem("househunt", JSON.stringify(state));renderStats()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+let LANG = localStorage.getItem("hh_lang")==="cz" ? "cz" : "en";
+function t(key){
+  let v=I18N[LANG][key];
+  if(v==null) v=I18N.en[key];
+  return v==null?key:v;
+}
+/* bilingual field accessor: value can be {en,cz} or plain string */
+function tx(v){ if(v==null) return ""; if(typeof v==="object") return v[LANG]||v.en||v.cz||""; return v; }
+function critName(id){const c=I18N[LANG].crit[id];return c?c[0]:null;}
+function critShort(id){const c=I18N[LANG].crit[id];return c?c[1]:null;}
+function statusLabel(id){return I18N[LANG].status[id]||id;}
+
+/* ============================================================
+   State + migration
+============================================================ */
+function normalizeListing(l){
+  if(!l.scores) l.scores={};
+  if(!l.contact) l.contact={};
+  if(!l.photos) l.photos=[];
+  if(!l.notes || typeof l.notes!=="object"){
+    // migrate old single-string note into a shared description + empty personal notes
+    const old = typeof l.notes==="string"?l.notes:"";
+    if(old && !l.desc) l.desc=old;
+    l.notes={karl:"",martin:""};
+  }
+  if(l.notes.karl==null) l.notes.karl="";
+  if(l.notes.martin==null) l.notes.martin="";
+  return l;
+}
+function freshState(){
+  const s={criteria:clone(DEFAULT_CRITERIA),listings:[],view:"swipe",sort:"total",seededUrls:[]};
+  SEED.forEach(seed=>{
+    s.listings.push(normalizeListing(Object.assign({},clone(seed),{id:uid(),notes:{karl:"",martin:""}})));
+    s.seededUrls.push(seed.url);
+  });
+  return s;
+}
 function load(){try{return JSON.parse(localStorage.getItem("househunt"))}catch(e){return null}}
+function save(){localStorage.setItem("househunt",JSON.stringify(state));renderStats();}
+
+let state = load();
+if(!state){ state=freshState(); }
+else{
+  if(!state.criteria) state.criteria=clone(DEFAULT_CRITERIA);
+  if(!state.listings) state.listings=[];
+  if(!state.seededUrls) state.seededUrls=[];
+  if(!state.view||["cards","table","board","swipe"].indexOf(state.view)<0) state.view="swipe";
+  state.listings.forEach(normalizeListing);
+  // merge any new seed listings (non-destructive, by URL)
+  SEED.forEach(s=>{
+    if(!state.listings.find(l=>l.url===s.url) && !state.seededUrls.includes(s.url)){
+      state.listings.push(normalizeListing(Object.assign({},clone(s),{id:uid(),notes:{karl:"",martin:""}})));
+      state.seededUrls.push(s.url);
+    }
+  });
+}
+
+/* ============================================================
+   Scoring
+============================================================ */
 function activeCrit(){return state.criteria.filter(c=>c.on)}
 function scoreOf(l){
   const cs=activeCrit(); let ws=0,tot=0,rated=0;
-  cs.forEach(c=>{const v=l.scores[c.id]; if(typeof v==="number"){tot+=v*c.w; ws+=5*c.w; rated++;}});
+  cs.forEach(c=>{const v=l.scores[c.id]; if(typeof v==="number"){tot+=v*c.w;ws+=5*c.w;rated++;}});
   if(!rated) return {pct:null,rated:0,of:cs.length};
   return {pct:Math.round(tot/ws*100),rated,of:cs.length};
 }
 function scoreColor(p){if(p==null)return"var(--muted)";if(p>=70)return"var(--good)";if(p>=45)return"var(--mid)";return"var(--bad)"}
-function statusMeta(id){return STATUSES.find(s=>s.id===id)||STATUSES[0]}
+function sorted(list){
+  const arr=[...(list||state.listings)];
+  if(state.sort==="total") arr.sort((a,b)=>(scoreOf(b).pct??-1)-(scoreOf(a).pct??-1));
+  return arr;
+}
+function hasNotes(l){return (l.notes&&(l.notes.karl||l.notes.martin))?true:false;}
 
-/* ---------- Rendering ---------- */
+/* ============================================================
+   i18n application
+============================================================ */
+function applyI18n(){
+  document.documentElement.lang = LANG;
+  $$("[data-i18n]").forEach(el=>{el.textContent=t(el.getAttribute("data-i18n"));});
+  $$("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===LANG));
+  // dynamic placeholders
+  $("#f_title").placeholder = LANG==="cz"?"např. Rodinný dům, Babice u Rosic":"e.g. Family house, Babice u Rosic";
+  $("#f_loc").placeholder   = LANG==="cz"?"Babice u Rosic, Zelená":"Babice u Rosic, Zelená";
+  $("#f_price").placeholder = LANG==="cz"?"např. 28 000 Kč/měs":"e.g. 28 000 Kč/mo";
+  $("#f_size").placeholder  = LANG==="cz"?"např. 140 m² · 4+kk":"e.g. 140 m² · 4+kk";
+  $("#f_desc").placeholder  = t("descPlaceholder");
+  $("#f_photos").placeholder= LANG==="cz"?"Na fotce klikni pravým → Kopírovat adresu obrázku → vlož sem":"Right-click a photo → Copy image address → paste here";
+  $("#f_cagency").placeholder = LANG==="cz"?"např. Century 21":"e.g. Century 21";
+  $("#f_cemail").placeholder = "agent@agency.cz";
+  $("#newCrit").placeholder = LANG==="cz"?"např. Pracovna, tichá ulice…":"e.g. Home office, quiet street…";
+  $("#importText").placeholder = LANG==="cz"?"Sem vlož exportovaný JSON nebo odkaz…":"Paste exported JSON or share link here…";
+  updateNotePlaceholder();
+}
+function setLang(l){
+  LANG=l; localStorage.setItem("hh_lang",l);
+  applyI18n(); render();
+}
+
+/* ============================================================
+   Render
+============================================================ */
 function render(){
-  $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===state.view));
+  document.body.classList.toggle("hidefab",state.view==="swipe");
+  $$(".tab,[data-view]").forEach(t=>{ if(t.dataset&&t.dataset.view!==undefined) t.classList.toggle("active",t.dataset.view===state.view); });
   const v=$("#view"); v.innerHTML="";
-  if(state.listings.length===0){v.innerHTML='<div class="empty">No listings yet.<br>Hit <b>＋ Add listing</b> or paste a link Karl sends over.</div>';renderStats();return;}
-  if(state.view==="table") renderTable(v);
-  else if(state.view==="cards") renderCards(v);
-  else renderBoard(v);
+  if(state.view==="swipe"){ renderSwipe(v); renderStats(); return; }
+  if(state.listings.length===0){
+    v.innerHTML=`<div class="empty"><div class="big">🏡</div><b style="font-size:18px">${t("emptyTitle")}</b><div>${t("emptySub")}</div></div>`;
+    renderStats(); return;
+  }
+  if(state.view==="cards") renderCards(v);
+  else if(state.view==="table") renderTable(v);
+  else if(state.view==="board") renderBoard(v);
   renderStats();
 }
 function renderStats(){
   $("#stCount").textContent=state.listings.length;
   $("#stShort").textContent=state.listings.filter(l=>l.status==="short").length;
 }
-function sorted(){
-  const arr=[...state.listings];
-  if(state.sort==="total") arr.sort((a,b)=>(scoreOf(b).pct??-1)-(scoreOf(a).pct??-1));
-  return arr;
+
+/* ---------- SWIPE (Tinder) ---------- */
+let swipeUndo=null;
+function swipeDeck(){ return sorted(state.listings.filter(l=>l.status==="tosee")); }
+function renderSwipe(root){
+  const deck=swipeDeck();
+  const wrap=document.createElement("div"); wrap.className="deckwrap";
+  if(deck.length===0){
+    wrap.innerHTML=`<div class="deckempty"><div class="big">🎉</div><b style="font-size:19px;color:var(--txt)">${t("deckDoneTitle")}</b>
+      <div style="margin-top:6px">${t("deckDoneSub")}</div>
+      <button class="btn primary" id="toBrowse" style="margin-top:18px">🏘️ ${t("nav.browse")}</button></div>`;
+    root.appendChild(wrap);
+    $("#toBrowse").onclick=()=>setView("cards");
+    return;
+  }
+  const deckEl=document.createElement("div"); deckEl.className="deck";
+  // render up to 3 stacked, top last in DOM
+  const show=deck.slice(0,3).reverse();
+  show.forEach((l,i)=>{
+    const isTop = i===show.length-1;
+    const depth = show.length-1-i;
+    const s=scoreOf(l);
+    const card=document.createElement("div"); card.className="swipecard"; card.dataset.id=l.id;
+    card.style.transform=`scale(${1-depth*0.04}) translateY(${depth*10}px)`;
+    card.style.zIndex=String(10+i);
+    const facts=[tx(l.price),tx(l.size)].filter(Boolean).slice(0,2)
+      .map(f=>`<span class="fact">${esc(f)}</span>`).join("");
+    card.innerHTML=`
+      <div class="ph" style="background-image:url('${esc(l.photos[0]||"")}')">
+        <div class="grad"></div>
+        <div class="topline">
+          <span class="scorebadge">⭐ ${s.pct==null?"—":s.pct}</span>
+          ${l.photos.length>1?`<span class="photocount">📷 ${l.photos.length}</span>`:""}
+        </div>
+        <div class="stamp like">${t("stampLike")}</div>
+        <div class="stamp nope">${t("stampNope")}</div>
+        <div class="info">
+          <h3>${esc(tx(l.title)||"—")}</h3>
+          <div class="loc">📍 ${esc(tx(l.loc)||"")}</div>
+          <div class="facts">${facts}</div>
+        </div>
+      </div>`;
+    deckEl.appendChild(card);
+    if(isTop) attachSwipe(card,l);
+  });
+  wrap.appendChild(deckEl);
+  const btns=document.createElement("div"); btns.className="deckbtns";
+  btns.innerHTML=`
+    <button class="circle undo" id="sw_undo" title="undo">↺</button>
+    <button class="circle big nope" id="sw_nope">✕</button>
+    <button class="circle info" id="sw_info">ⓘ</button>
+    <button class="circle big like" id="sw_like">♥</button>`;
+  wrap.appendChild(btns);
+  const hint=document.createElement("div"); hint.className="deckhint"; hint.textContent=t("swipeHint");
+  wrap.appendChild(hint);
+  root.appendChild(wrap);
+
+  const top=deck[0];
+  $("#sw_nope").onclick=()=>flyOut(deckEl.lastElementChild,-1,()=>decide(top,"reject"));
+  $("#sw_like").onclick=()=>flyOut(deckEl.lastElementChild,1,()=>decide(top,"short"));
+  $("#sw_info").onclick=()=>openListing(top.id);
+  $("#sw_undo").onclick=()=>doUndo();
+  $("#sw_undo").style.opacity=swipeUndo?"1":".4";
+}
+function decide(l,status){
+  const ll=state.listings.find(x=>x.id===l.id); if(!ll)return;
+  swipeUndo={id:ll.id,prev:ll.status};
+  ll.status=status; save();
+  toast(status==="short"?t("added"):t("passed"));
+  render();
+}
+function doUndo(){
+  if(!swipeUndo)return;
+  const ll=state.listings.find(x=>x.id===swipeUndo.id);
+  if(ll){ll.status=swipeUndo.prev;save();toast(t("undone"));}
+  swipeUndo=null; render();
+}
+function flyOut(card,dir,cb){
+  if(!card){cb&&cb();return;}
+  card.style.transition="transform .32s ease, opacity .32s ease";
+  card.style.transform=`translateX(${dir*600}px) rotate(${dir*22}deg)`;
+  card.style.opacity="0";
+  setTimeout(()=>cb&&cb(),260);
+}
+function attachSwipe(card,l){
+  let startX=0,startY=0,dx=0,dy=0,dragging=false;
+  const like=card.querySelector(".stamp.like"), nope=card.querySelector(".stamp.nope");
+  const thresh=90;
+  function down(e){
+    if(e.target.closest("a"))return;
+    dragging=true; const p=point(e); startX=p.x; startY=p.y; dx=dy=0;
+    card.style.transition="none";
+  }
+  function move(e){
+    if(!dragging)return;
+    const p=point(e); dx=p.x-startX; dy=p.y-startY;
+    if(Math.abs(dx)<Math.abs(dy)&&Math.abs(dy)>10 && Math.abs(dx)<10){ /* vertical scroll */ }
+    card.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
+    const r=Math.min(Math.abs(dx)/thresh,1);
+    if(dx>0){like.style.opacity=r;nope.style.opacity=0;}else{nope.style.opacity=r;like.style.opacity=0;}
+    if(Math.abs(dx)>14 && e.cancelable) e.preventDefault();
+  }
+  function up(){
+    if(!dragging)return; dragging=false;
+    card.style.transition="transform .3s ease, opacity .3s ease";
+    if(Math.abs(dx)>thresh){
+      const dir=dx>0?1:-1;
+      card.style.transform=`translate(${dir*600}px,${dy}px) rotate(${dir*22}deg)`; card.style.opacity="0";
+      setTimeout(()=>decide(l,dir>0?"short":"reject"),240);
+    }else if(dx===0&&dy===0){
+      card.style.transform=""; // tap
+      openListing(l.id);
+    }else{
+      card.style.transform=""; like.style.opacity=0; nope.style.opacity=0;
+    }
+  }
+  function point(e){const t=e.touches?e.touches[0]:e;return{x:t.clientX,y:t.clientY};}
+  card.addEventListener("pointerdown",down);
+  card.addEventListener("pointermove",move);
+  card.addEventListener("pointerup",up);
+  card.addEventListener("pointercancel",up);
 }
 
+/* ---------- CARDS (Airbnb) ---------- */
+function renderCards(root){
+  // filter chips
+  const filters=document.createElement("div"); filters.className="filters";
+  const chips=[["all",t("all")]].concat(STATUS_IDS.map(id=>[id,statusLabel(id)]));
+  const cur=state.cardFilter||"all";
+  filters.innerHTML=chips.map(([id,lab])=>{
+    const cnt=id==="all"?state.listings.length:state.listings.filter(l=>l.status===id).length;
+    return `<button class="chip ${cur===id?"on":""}" data-filter="${id}">${esc(lab)} <span style="opacity:.6">${cnt}</span></button>`;
+  }).join("");
+  root.appendChild(filters);
+  $$("[data-filter]",filters).forEach(b=>b.onclick=()=>{state.cardFilter=b.dataset.filter;save();render();});
+
+  const list=sorted(cur==="all"?state.listings:state.listings.filter(l=>l.status===cur));
+  const wrap=document.createElement("div"); wrap.className="cards";
+  list.forEach(l=>{
+    const s=scoreOf(l), col=STATUS_COLOR[l.status];
+    const card=document.createElement("div"); card.className="card"; card.dataset.open=l.id;
+    const bg=l.photos[0]?`style="background-image:url('${esc(l.photos[0])}')"`:"";
+    card.innerHTML=`
+      <div class="photo" ${bg} data-photo="${l.id}">
+        <div class="heart">${l.status==="short"?"♥":"🤍"}</div>
+        ${l.photos.length>1?`<span class="cnt">📷 ${l.photos.length}</span>`:""}
+      </div>
+      <div class="body">
+        <div class="row1"><h3>${esc(tx(l.title)||"—")}</h3>
+          <span class="sc" style="color:${scoreColor(s.pct)}">⭐ ${s.pct==null?"—":s.pct}</span></div>
+        <div class="loc">${esc(tx(l.loc)||"")}</div>
+        ${tx(l.price)?`<div class="price"><b>${esc(tx(l.price))}</b></div>`:""}
+        <div class="pills">
+          <span class="pill" style="background:${col}1a;color:${col}"><span class="dot" style="background:${col}"></span>${esc(statusLabel(l.status))}</span>
+          ${hasNotes(l)?`<span class="notemark">📝 ${esc(t("noteBy"))}</span>`:""}
+        </div>
+      </div>`;
+    wrap.appendChild(card);
+  });
+  root.appendChild(wrap);
+  $$("[data-photo]",wrap).forEach(p=>p.onclick=(e)=>{e.stopPropagation();openLightbox(p.dataset.photo,0);});
+  $$("[data-open]",wrap).forEach(c=>c.onclick=()=>openListing(c.dataset.open));
+}
+
+/* ---------- TABLE (Compare) ---------- */
 function renderTable(root){
   const cs=activeCrit();
-  const tbl=document.createElement("div");tbl.className="tablewrap";
-  let head="<tr><th style='width:26px'></th><th data-sort='name'>Listing</th>";
-  cs.forEach(c=>head+=`<th class='crit' title='${c.name} (weight ${c.w})'>${c.short}</th>`);
-  head+="<th class='total' data-sort='total'>Score ▾</th><th>Status</th><th>Price</th></tr>";
+  const tbl=document.createElement("div"); tbl.className="tablewrap";
+  let head=`<tr><th style="width:24px"></th><th data-sort="name">${esc(t("listing"))}</th>`;
+  cs.forEach(c=>head+=`<th class="crit" title="${esc(critName(c.id)||c.name||c.id)} (${t("weight")} ${c.w})">${esc(critShort(c.id)||c.short||c.name||c.id)}</th>`);
+  head+=`<th class="total" data-sort="total">${esc(t("scoreLabel"))} ▾</th><th>${esc(t("f.status"))}</th><th>${esc(t("f.price"))}</th></tr>`;
   let body="";
   sorted().forEach(l=>{
-    const s=scoreOf(l), sm=statusMeta(l.status);
-    const photo=l.photos[0]?`<img class='thumb' src='${l.photos[0]}' data-photo='${l.id}'>`:`<div class='thumb'></div>`;
+    const s=scoreOf(l), col=STATUS_COLOR[l.status];
+    const photo=l.photos[0]?`<img class="thumb" src="${esc(l.photos[0])}" data-photo="${l.id}">`:`<div class="thumb"></div>`;
     let cells="";
-    cs.forEach(c=>{const v=l.scores[c.id];cells+=`<td class='score-cell' data-rate='${l.id}|${c.id}'>${typeof v==="number"?v:"·"}</td>`;});
-    body+=`<tr class='row' draggable='true' data-id='${l.id}'>
-      <td class='drag' title='drag to reorder'>⠿</td>
-      <td class='name'><div class='namecell'>${photo}<div><b data-edit='${l.id}'>${esc(l.title||"Untitled")}</b><span class='loc'>${esc(l.loc||"")}</span>
-      <div class='bar'><i style='width:${s.pct??0}%;background:${scoreColor(s.pct)}'></i></div></div></div></td>
+    cs.forEach(c=>{const v=l.scores[c.id];cells+=`<td class="score-cell" data-rate="${l.id}|${c.id}">${typeof v==="number"?v:"·"}</td>`;});
+    body+=`<tr class="row" draggable="true" data-id="${l.id}">
+      <td class="drag">⠿</td>
+      <td class="name"><div class="namecell">${photo}<div><b data-edit="${l.id}">${esc(tx(l.title)||"—")}</b><span class="loc">${esc(tx(l.loc)||"")}</span>
+      <div class="bar"><i style="width:${s.pct??0}%;background:${scoreColor(s.pct)}"></i></div></div></div></td>
       ${cells}
-      <td class='total' style='color:${scoreColor(s.pct)}'>${s.pct==null?"—":s.pct}</td>
-      <td><span class='pill' style='background:${sm.color}22;color:${sm.color}' data-cycle='${l.id}'>${sm.label}</span></td>
-      <td>${esc(l.price||"")}</td>
-    </tr>`;
+      <td class="total" style="color:${scoreColor(s.pct)}">${s.pct==null?"—":s.pct}</td>
+      <td><span class="pill" style="background:${col}1a;color:${col}" data-cycle="${l.id}"><span class="dot" style="background:${col}"></span>${esc(statusLabel(l.status))}</span></td>
+      <td>${esc(tx(l.price)||"")}</td></tr>`;
   });
   tbl.innerHTML=`<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
   root.appendChild(tbl);
-  // interactions
   $$("[data-rate]",tbl).forEach(td=>td.onclick=()=>{const[id,cid]=td.dataset.rate.split("|");cycleScore(id,cid);});
   $$("[data-edit]",tbl).forEach(b=>b.onclick=()=>openListing(b.dataset.edit));
   $$("[data-photo]",tbl).forEach(img=>img.onclick=()=>openLightbox(img.dataset.photo,0));
@@ -431,48 +920,18 @@ function renderTable(root){
   enableRowDrag(tbl);
 }
 
-function renderCards(root){
-  const wrap=document.createElement("div");wrap.className="cards";
-  sorted().forEach(l=>{
-    const s=scoreOf(l),sm=statusMeta(l.status);
-    const card=document.createElement("div");card.className="card";
-    const bg=l.photos[0]?`style="background-image:url('${l.photos[0]}')"`:"";
-    card.innerHTML=`
-      <div class='photo' ${bg} data-photo='${l.id}'>${l.photos.length>1?`<span class='cnt'>📷 ${l.photos.length}</span>`:""}</div>
-      <div class='body'>
-        <h3>${esc(l.title||"Untitled")}</h3>
-        <div class='meta'>${l.loc?`<span>📍 ${esc(l.loc)}</span>`:""}${l.price?`<span>💰 ${esc(l.price)}</span>`:""}${l.size?`<span>📐 ${esc(l.size)}</span>`:""}</div>
-        ${l.contact&&(l.contact.agency||l.contact.name)?`<div class='meta'><span>🏢 ${esc([l.contact.agency,l.contact.name].filter(Boolean).join(" · "))}</span>${l.contact.phone?`<span>📞 ${esc(l.contact.phone)}</span>`:""}</div>`:""}
-        <div class='scorebig'><div class='num' style='color:${scoreColor(s.pct)}'>${s.pct==null?"—":s.pct}</div>
-          <div style='flex:1'><div class='bar'><i style='width:${s.pct??0}%;background:${scoreColor(s.pct)}'></i></div>
-          <div class='hint'>${s.rated}/${s.of} rated</div></div></div>
-        <div class='foot'>
-          <span class='pill' style='background:${sm.color}22;color:${sm.color}' data-cycle='${l.id}'>${sm.label}</span>
-          <span class='spacer' style='flex:1'></span>
-          <button class='btn small' data-edit='${l.id}'>Open / score</button>
-          ${l.contact&&l.contact.email?`<a class='btn small' href='mailto:${esc(l.contact.email)}'>✉ Email</a>`:""}
-          ${l.url?`<a class='btn small' href='${l.url}' target='_blank' rel='noopener'>↗ Listing</a>`:""}
-        </div>
-      </div>`;
-    wrap.appendChild(card);
-  });
-  root.appendChild(wrap);
-  $$("[data-edit]",wrap).forEach(b=>b.onclick=()=>openListing(b.dataset.edit));
-  $$("[data-photo]",wrap).forEach(p=>p.onclick=()=>openLightbox(p.dataset.photo,0));
-  $$("[data-cycle]",wrap).forEach(p=>p.onclick=()=>cycleStatus(p.dataset.cycle));
-}
-
+/* ---------- BOARD ---------- */
 function renderBoard(root){
-  const board=document.createElement("div");board.className="board";
-  STATUSES.forEach(st=>{
-    const col=document.createElement("div");col.className="col";col.dataset.status=st.id;
-    const items=state.listings.filter(l=>l.status===st.id);
-    col.innerHTML=`<h4><span class='dot' style='background:${st.color}'></span>${st.label} <span class='hint'>(${items.length})</span></h4>`;
+  const board=document.createElement("div"); board.className="board";
+  STATUS_IDS.forEach(id=>{
+    const col=document.createElement("div"); col.className="col"; col.dataset.status=id;
+    const items=sorted(state.listings.filter(l=>l.status===id));
+    col.innerHTML=`<h4><span class="dot" style="background:${STATUS_COLOR[id]}"></span>${esc(statusLabel(id))} <span class="cnt">(${items.length})</span></h4>`;
     items.forEach(l=>{
       const s=scoreOf(l);
-      const m=document.createElement("div");m.className="mini";m.draggable=true;m.dataset.id=l.id;
-      m.innerHTML=`<span class='sc' style='color:${scoreColor(s.pct)}'>${s.pct==null?"—":s.pct}</span><b>${esc(l.title||"Untitled")}</b><div class='m'>${esc(l.loc||"")}</div>`;
-      m.onclick=(e)=>{if(!m._drag)openListing(l.id)};
+      const m=document.createElement("div"); m.className="mini"; m.draggable=true; m.dataset.id=l.id;
+      m.innerHTML=`<span class="sc" style="color:${scoreColor(s.pct)}">${s.pct==null?"—":s.pct}</span><b>${esc(tx(l.title)||"—")}</b><div class="m">${esc(tx(l.loc)||"")}</div>`;
+      m.onclick=()=>{if(!m._drag)openListing(l.id);};
       col.appendChild(m);
     });
     board.appendChild(col);
@@ -480,23 +939,22 @@ function renderBoard(root){
   root.appendChild(board);
   enableBoardDrag(board);
 }
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 /* ---------- Scoring / status cycling ---------- */
 function cycleScore(id,cid){
   const l=state.listings.find(x=>x.id===id);
-  const cur=l.scores[cid]; let next = (typeof cur!=="number")?1:cur+1;
-  if(next>5){delete l.scores[cid];} else {l.scores[cid]=next;}
-  save();render();
+  const cur=l.scores[cid]; let next=(typeof cur!=="number")?1:cur+1;
+  if(next>5){delete l.scores[cid];}else{l.scores[cid]=next;}
+  save(); render();
 }
 function cycleStatus(id){
   const l=state.listings.find(x=>x.id===id);
-  const i=STATUSES.findIndex(s=>s.id===l.status);
-  l.status=STATUSES[(i+1)%STATUSES.length].id;
-  save();render();
+  const i=STATUS_IDS.indexOf(l.status);
+  l.status=STATUS_IDS[(i+1)%STATUS_IDS.length];
+  save(); render();
 }
 
-/* ---------- Drag: table rows ---------- */
+/* ---------- Drag ---------- */
 function enableRowDrag(root){
   let dragId=null;
   $$("tr.row",root).forEach(tr=>{
@@ -511,7 +969,6 @@ function enableRowDrag(root){
     });
   });
 }
-/* ---------- Drag: board ---------- */
 function enableBoardDrag(root){
   let dragId=null;
   $$(".mini",root).forEach(m=>{
@@ -527,26 +984,32 @@ function enableBoardDrag(root){
   });
 }
 
-/* ---------- Listing modal ---------- */
-let editingId=null;
+/* ============================================================
+   Listing modal
+============================================================ */
+let editingId=null, noteWho="karl", noteBuf={karl:"",martin:""};
+function updateNotePlaceholder(){ $("#f_notes").placeholder=t("notePlaceholder"); }
 function openListing(id){
   editingId=id||null;
-  const l=id?state.listings.find(x=>x.id===id):{title:"",loc:"",url:"",price:"",size:"",notes:"",photos:[],status:"tosee",scores:{},contact:{}};
-  $("#lmTitle").textContent=id?"Edit listing":"Add listing";
-  $("#f_title").value=l.title||"";$("#f_loc").value=l.loc||"";$("#f_url").value=l.url||"";
-  $("#f_price").value=l.price||"";$("#f_size").value=l.size||"";$("#f_notes").value=l.notes||"";
+  const l=id?state.listings.find(x=>x.id===id):{title:"",loc:"",url:"",price:"",size:"",desc:"",notes:{karl:"",martin:""},photos:[],status:"tosee",scores:{},contact:{}};
+  $("#lmTitle").textContent=id?t("editTitle"):t("addTitle");
+  $("#f_title").value=tx(l.title)||"";$("#f_loc").value=tx(l.loc)||"";$("#f_url").value=l.url||"";
+  $("#f_price").value=tx(l.price)||"";$("#f_size").value=tx(l.size)||"";$("#f_desc").value=tx(l.desc)||"";
   $("#f_photos").value=(l.photos||[]).join("\n");
-  const c=l.contact||{}; $("#f_cagency").value=c.agency||""; $("#f_cname").value=c.name||""; $("#f_cphone").value=c.phone||""; $("#f_cemail").value=c.email||"";
-  const sel=$("#f_status");sel.innerHTML=STATUSES.map(s=>`<option value='${s.id}' ${s.id===l.status?"selected":""}>${s.label}</option>`).join("");
+  const c=l.contact||{}; $("#f_cagency").value=c.agency||"";$("#f_cname").value=c.name||"";$("#f_cphone").value=c.phone||"";$("#f_cemail").value=c.email||"";
+  const sel=$("#f_status"); sel.innerHTML=STATUS_IDS.map(s=>`<option value="${s}" ${s===l.status?"selected":""}>${esc(statusLabel(s))}</option>`).join("");
   $("#deleteListing").style.display=id?"inline-flex":"none";
-  // rating rows
-  const tmp=l.scores||{};
+  // notes (per person)
+  noteBuf={karl:(l.notes&&l.notes.karl)||"",martin:(l.notes&&l.notes.martin)||""};
+  noteWho="karl"; setNoteTab("karl");
+  // rating
+  const tmp=clone(l.scores||{});
   $("#rateList").innerHTML=activeCrit().map(c=>`
-    <div class='critrow'><div class='cn'>${c.name}<small>weight ${c.w}</small></div>
-    <div class='rate' data-cid='${c.id}'>${[1,2,3,4,5].map(n=>`<button data-n='${n}' class='${tmp[c.id]>=n?"on":""}'>${n}</button>`).join("")}</div></div>`).join("");
+    <div class="critrow"><div class="cn">${esc(critName(c.id)||c.name||c.id)}<small>${t("weight")} ${c.w}</small></div>
+    <div class="rate" data-cid="${c.id}">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${tmp[c.id]>=n?"on":""}">${n}</button>`).join("")}</div></div>`).join("");
   $$("#rateList .rate").forEach(r=>{
     r.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-      const cid=r.dataset.cid, n=+b.dataset.n;
+      const cid=r.dataset.cid,n=+b.dataset.n;
       if(tmp[cid]===n){delete tmp[cid];}else{tmp[cid]=n;}
       r.querySelectorAll("button").forEach(x=>x.classList.toggle("on",tmp[cid]>=+x.dataset.n));
     });
@@ -554,31 +1017,42 @@ function openListing(id){
   $("#f_photos").oninput=updatePhotoPrev; updatePhotoPrev();
   openOverlay("listingOverlay");
   $("#saveListing").onclick=()=>{
+    noteBuf[noteWho]=$("#f_notes").value; // capture current tab
     const photos=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
     const data={title:$("#f_title").value.trim(),loc:$("#f_loc").value.trim(),url:$("#f_url").value.trim(),
-      price:$("#f_price").value.trim(),size:$("#f_size").value.trim(),notes:$("#f_notes").value.trim(),
+      price:$("#f_price").value.trim(),size:$("#f_size").value.trim(),desc:$("#f_desc").value.trim(),
+      notes:{karl:noteBuf.karl.trim(),martin:noteBuf.martin.trim()},
       photos,status:sel.value,scores:tmp,
       contact:{agency:$("#f_cagency").value.trim(),name:$("#f_cname").value.trim(),phone:$("#f_cphone").value.trim(),email:$("#f_cemail").value.trim()}};
     if(editingId){Object.assign(state.listings.find(x=>x.id===editingId),data);}
-    else{state.listings.push(Object.assign({id:uid()},data));}
-    save();render();closeOverlays();
+    else{state.listings.push(normalizeListing(Object.assign({id:uid()},data)));}
+    save();render();closeOverlays();toast(t("saved"));
   };
-  $("#deleteListing").onclick=()=>{if(confirm("Delete this listing?")){state.listings=state.listings.filter(x=>x.id!==editingId);save();render();closeOverlays();}};
+  $("#deleteListing").onclick=()=>{if(confirm(t("confirmDelete"))){state.listings=state.listings.filter(x=>x.id!==editingId);save();render();closeOverlays();}};
 }
+function setNoteTab(who){
+  noteBuf[noteWho]=$("#f_notes").value!==undefined&&noteWho?($("#f_notes").value):noteBuf[noteWho];
+  noteWho=who;
+  $$(".notetab").forEach(b=>b.classList.toggle("on",b.dataset.note===who));
+  $("#f_notes").value=noteBuf[who]||"";
+}
+$$(".notetab").forEach(b=>b.onclick=()=>{noteBuf[noteWho]=$("#f_notes").value;setNoteTab(b.dataset.note);});
 function updatePhotoPrev(){
   const urls=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
-  $("#photoPrev").innerHTML=urls.map((u,i)=>`<div class='pe'><img src='${u}'></div>`).join("");
+  $("#photoPrev").innerHTML=urls.map(u=>`<div class="pe"><img src="${esc(u)}"></div>`).join("");
 }
 
-/* ---------- Criteria modal ---------- */
+/* ============================================================
+   Criteria modal
+============================================================ */
 function openCrit(){
   const list=$("#critList");
   list.innerHTML=state.criteria.map(c=>`
-    <div class='critrow'>
-      <input type='checkbox' style='width:18px' ${c.on?"checked":""} data-on='${c.id}'>
-      <div class='cn'>${esc(c.name)}</div>
-      <select class='wsel' data-w='${c.id}'>${[1,2,3].map(n=>`<option value='${n}' ${c.w===n?"selected":""}>w ${n}</option>`).join("")}</select>
-      ${DEFAULT_CRITERIA.find(d=>d.id===c.id)?"":`<button class='btn small' data-del='${c.id}' style='color:var(--bad)'>✕</button>`}
+    <div class="critrow">
+      <input type="checkbox" style="width:20px;height:20px" ${c.on?"checked":""} data-on="${c.id}">
+      <div class="cn">${esc(critName(c.id)||c.name||c.id)}</div>
+      <select class="wsel" data-w="${c.id}">${[1,2,3].map(n=>`<option value="${n}" ${c.w===n?"selected":""}>${t("weight")} ${n}</option>`).join("")}</select>
+      ${DEFAULT_CRITERIA.find(d=>d.id===c.id)?"":`<button class="btn small ghostdanger" data-del="${c.id}">✕</button>`}
     </div>`).join("");
   $$("[data-on]",list).forEach(cb=>cb.onchange=()=>{state.criteria.find(c=>c.id===cb.dataset.on).on=cb.checked;save();});
   $$("[data-w]",list).forEach(s=>s.onchange=()=>{state.criteria.find(c=>c.id===s.dataset.w).w=+s.value;save();});
@@ -586,12 +1060,14 @@ function openCrit(){
   openOverlay("critOverlay");
 }
 $("#addCrit").onclick=()=>{
-  const name=$("#newCrit").value.trim();if(!name)return;
+  const name=$("#newCrit").value.trim(); if(!name)return;
   state.criteria.push({id:uid(),name,short:name.slice(0,10),w:2,on:true});
   $("#newCrit").value="";save();openCrit();
 };
 
-/* ---------- Lightbox ---------- */
+/* ============================================================
+   Lightbox
+============================================================ */
 let lbList=[],lbIdx=0;
 function openLightbox(id,idx){const l=state.listings.find(x=>x.id===id);if(!l||!l.photos.length)return;lbList=l.photos;lbIdx=idx||0;showLb();$("#lightbox").classList.add("open");}
 function showLb(){$("#lbImg").src=lbList[lbIdx];$("#lbCount").textContent=`${lbIdx+1} / ${lbList.length}`;}
@@ -599,50 +1075,88 @@ $("#lbPrev").onclick=()=>{lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb();}
 $("#lbNext").onclick=()=>{lbIdx=(lbIdx+1)%lbList.length;showLb();};
 $("#lbClose").onclick=()=>$("#lightbox").classList.remove("open");
 
-/* ---------- Overlays ---------- */
-function openOverlay(id){$("#"+id).classList.add("open");}
-function closeOverlays(){$$(".overlay").forEach(o=>o.classList.remove("open"));}
+/* ============================================================
+   Overlays
+============================================================ */
+function openOverlay(id){$("#"+id).classList.add("open");document.body.style.overflow="hidden";}
+function closeOverlays(){$$(".overlay").forEach(o=>o.classList.remove("open"));document.body.style.overflow="";}
 $$("[data-close]").forEach(b=>b.onclick=closeOverlays);
 $$(".overlay").forEach(o=>o.onclick=e=>{if(e.target===o)closeOverlays();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeOverlays();$("#lightbox").classList.remove("open");}});
 
-/* ---------- Share / export / import ---------- */
+/* ============================================================
+   Menu / share / export / import / reset
+============================================================ */
 function payload(){return {criteria:state.criteria,listings:state.listings};}
-$("#exportBtn").onclick=()=>{
+function doExport(){
   const blob=new Blob([JSON.stringify(payload(),null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="house-hunt-data.json";a.click();
-};
-$("#shareBtn").onclick=async()=>{
+}
+async function doShare(){
   const enc=btoa(unescape(encodeURIComponent(JSON.stringify(payload()))));
   const url=location.origin+location.pathname+"#d="+enc;
-  try{await navigator.clipboard.writeText(url);alert("Share link copied to clipboard!\n\nSend it to Martin — opening it loads this exact list.\n(Tip: if the link is very long, use Export instead and send the file.)");}
-  catch(e){prompt("Copy this share link:",url);}
-};
-$("#importBtn").onclick=()=>{$("#importText").value="";openOverlay("importOverlay");};
+  try{await navigator.clipboard.writeText(url);toast(t("shareCopied"));}
+  catch(e){prompt(t("shareFail"),url);}
+}
+function doReset(){
+  if(confirm(t("confirmReset"))){
+    localStorage.removeItem("househunt");
+    state=freshState(); save(); render(); closeOverlays(); toast(t("resetDone"));
+  }
+}
 $("#doImport").onclick=()=>{
-  let t=$("#importText").value.trim();if(!t)return;
+  let txt=$("#importText").value.trim(); if(!txt)return;
   try{
-    if(t.includes("#d=")) t=decodeURIComponent(escape(atob(t.split("#d=")[1])));
-    else if(!t.startsWith("{")) t=decodeURIComponent(escape(atob(t)));
-    const data=JSON.parse(t);
-    if(data.listings){state.listings=data.listings;if(data.criteria)state.criteria=data.criteria;save();render();closeOverlays();alert("Loaded "+data.listings.length+" listings.");}
-  }catch(e){alert("Couldn't read that. Paste the exported text or a share link.");}
+    if(txt.includes("#d=")) txt=decodeURIComponent(escape(atob(txt.split("#d=")[1])));
+    else if(!txt.startsWith("{")) txt=decodeURIComponent(escape(atob(txt)));
+    const data=JSON.parse(txt);
+    if(data.listings){
+      state.listings=data.listings.map(normalizeListing);
+      if(data.criteria)state.criteria=data.criteria;
+      save();render();closeOverlays();
+      toast(t("imported").replace("{n}",data.listings.length));
+    }
+  }catch(e){alert(t("importErr"));}
 };
 function tryLoadHash(){
   if(location.hash.startsWith("#d=")){
     try{const data=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
-      if(data.listings && confirm("This link contains a shared house list. Load it? (replaces your current list)")){
-        state.listings=data.listings; if(data.criteria)state.criteria=data.criteria; save();
+      if(data.listings && confirm(t("confirmShared"))){
+        state.listings=data.listings.map(normalizeListing); if(data.criteria)state.criteria=data.criteria; save();
       }
     }catch(e){}
     history.replaceState(null,"",location.pathname);
   }
 }
 
-/* ---------- Wire up ---------- */
+/* ============================================================
+   Toast
+============================================================ */
+let toastTimer=null;
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800);}
+
+/* ============================================================
+   Wire up
+============================================================ */
+function setView(v){state.view=v;save();window.scrollTo({top:0,behavior:"smooth"});render();}
+$$("[data-view]").forEach(el=>el.onclick=()=>setView(el.dataset.view));
 $("#addBtn").onclick=()=>openListing(null);
+$("#fab").onclick=()=>openListing(null);
 $("#critBtn").onclick=openCrit;
-$$(".tab").forEach(t=>t.onclick=()=>{state.view=t.dataset.view;save();render();});
+$("#shareBtn").onclick=doShare;
+$("#exportBtn").onclick=doExport;
+$("#importBtn").onclick=()=>{$("#importText").value="";openOverlay("importOverlay");};
+$("#resetBtn").onclick=doReset;
+$("#menuBtn").onclick=()=>openOverlay("menuOverlay");
+$("#m_add").onclick=()=>{closeOverlays();openListing(null);};
+$("#m_crit").onclick=()=>{closeOverlays();openCrit();};
+$("#m_share").onclick=()=>{closeOverlays();doShare();};
+$("#m_export").onclick=()=>{closeOverlays();doExport();};
+$("#m_import").onclick=()=>{closeOverlays();$("#importText").value="";openOverlay("importOverlay");};
+$("#m_reset").onclick=doReset;
+$$("#langToggle button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+applyI18n();
 tryLoadHash();
 render();
 </script>
