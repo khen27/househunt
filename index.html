@@ -16,6 +16,7 @@
     --radius:16px; --radius-lg:22px;
     --shadow:0 6px 20px rgba(0,0,0,.08); --shadow-lg:0 18px 50px rgba(0,0,0,.18);
     --safe-b:env(safe-area-inset-bottom,0px);
+    --karl:#16a34a; --martin:#2563eb;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -213,6 +214,74 @@
   .syncpill.offline .syncdot,.syncpill.off .syncdot{background:var(--muted)}
   @keyframes pulse{50%{opacity:.35}}
   @media(max-width:560px){ .syncpill .synctxt{display:none} .syncpill{padding:8px} }
+
+  /* ---------- Avatars & identity ---------- */
+  .avatar{border-radius:50%;object-fit:cover;background:var(--line);flex:none;display:block}
+  .avatar.xs{width:22px;height:22px} .avatar.sm{width:30px;height:30px} .avatar.md{width:40px;height:40px} .avatar.lg{width:52px;height:52px}
+  .who{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;padding:3px 9px 3px 3px;border-radius:999px;color:#fff}
+  .who.karl{background:var(--karl)} .who.martin{background:var(--martin)}
+  .who .avatar{width:20px;height:20px;border:1.5px solid rgba(255,255,255,.6)}
+  .mebtn{padding:0;overflow:hidden;border:2px solid var(--line2)}
+  .mebtn img{width:100%;height:100%;object-fit:cover}
+  .idchooser{display:flex;gap:12px}
+  .idcard{flex:1;border:2px solid var(--line2);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);cursor:pointer;font-weight:800}
+  .idcard.on{border-color:var(--txt);box-shadow:var(--shadow)}
+  .idcard.karl.on{border-color:var(--karl)} .idcard.martin.on{border-color:var(--martin)}
+
+  /* ---------- Comment feed ---------- */
+  .feedwrap{display:flex;flex-direction:column;gap:12px}
+  .feed{display:flex;flex-direction:column;gap:12px;max-height:none}
+  .noposts{color:var(--muted);font-size:13.5px;text-align:center;padding:18px}
+  .cmt{display:flex;gap:10px}
+  .cmt .cbubble{flex:1;min-width:0}
+  .cmt .chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cmt .ctime{color:var(--muted);font-size:11.5px}
+  .cmt .ctext{margin:4px 0 0;white-space:pre-wrap;word-wrap:break-word;font-size:14.5px;line-height:1.45}
+  .cmt .cmedia{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .cmt .cmedia img,.cmt .cmedia video{width:110px;height:82px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000;cursor:pointer}
+  .cmt .cmedia video{width:150px}
+  .cactions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .rbtn{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:4px;line-height:1.4}
+  .rbtn.on{border-color:var(--primary);background:#ff385c14;color:var(--txt)}
+  .rbtn .rc{font-size:11.5px}
+  .caction{border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:700;padding:3px 6px;border-radius:8px}
+  .caction:hover{background:var(--bg)}
+  .caction.del{color:var(--bad)}
+  .replies{margin-top:12px;padding-left:14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:12px}
+  .replybar{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;background:var(--bg);padding:7px 11px;border-radius:10px;margin-bottom:8px}
+  .replybar b{color:var(--txt)}
+  .replybar button{margin-left:auto;border:none;background:none;color:var(--muted);font-size:16px}
+
+  /* composer */
+  .composer{border:1px solid var(--line2);border-radius:14px;padding:10px;background:var(--card2);display:flex;flex-direction:column;gap:9px;position:sticky;bottom:0}
+  .composer-top{display:flex;align-items:center;gap:8px}
+  .astoggle{display:flex;gap:6px}
+  .aschip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:3px 10px 3px 3px;font-weight:700;font-size:12.5px;color:var(--muted);background:var(--card)}
+  .aschip.on.karl{border-color:var(--karl);color:var(--karl)} .aschip.on.martin{border-color:var(--martin);color:var(--martin)}
+  .composer textarea{min-height:44px;border-radius:11px}
+  .composer-actions{display:flex;align-items:center;gap:8px}
+  .composer-actions .grow{flex:1}
+  .cmediapend{display:flex;gap:6px;flex-wrap:wrap}
+  .cmediapend .pe{position:relative}
+  .cmediapend img,.cmediapend video{width:58px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#000}
+
+  /* recap */
+  .recap{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:linear-gradient(180deg,#fff, var(--card2))}
+  .recap h4{margin:0 0 8px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .recap .rrow{font-size:13px;color:var(--txt);margin:5px 0;display:flex;gap:7px;align-items:flex-start}
+  .recap .rrow .k{color:var(--muted);font-weight:700;min-width:74px;flex:none}
+  .recap .q{color:var(--txt)}
+  .recap .muted{color:var(--muted)}
+  .recap .chipcount{display:inline-flex;gap:5px;align-items:center}
+  .globrecap .gitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .globrecap .gitem h5{margin:0 0 6px;font-size:14px;font-weight:800}
+
+  /* copy button */
+  .copybtn{border:1px solid var(--line2);background:var(--card);border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;flex:none}
+  .inputrow{display:flex;gap:8px;align-items:stretch}
+  .inputrow input{flex:1}
+  .card .copychip{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px;border:none}
+  .cardwho{display:flex;gap:4px;align-items:center}
   .hint{color:var(--muted);font-size:12.5px}
   .divider{border:none;border-top:1px solid var(--line);margin:2px 0}
   .fieldlabel{font-size:14px;color:var(--txt);font-weight:700;margin-bottom:2px}
@@ -275,6 +344,7 @@
       <button class="tab" data-view="board"><span>🗂️</span><span data-i18n="nav.board">Board</span></button>
     </div>
     <div class="syncpill off" id="syncPill" title=""><span class="syncdot"></span><span class="synctxt" id="syncTxt"></span></div>
+    <button class="iconbtn mebtn" id="meBtn" title=""><img id="meImg" src="" alt=""></button>
     <div class="lang" id="langToggle">
       <button data-lang="en">EN</button>
       <button data-lang="cz">CZ</button>
@@ -317,7 +387,7 @@
       <div><label data-i18n="f.title">Name / title</label><input id="f_title"></div>
       <div class="grid2">
         <div><label data-i18n="f.loc">Location</label><input id="f_loc"></div>
-        <div><label data-i18n="f.url">Link (sreality etc.)</label><input id="f_url" placeholder="https://..."></div>
+        <div><label data-i18n="f.url">Link (sreality etc.)</label><div class="inputrow"><input id="f_url" placeholder="https://..."><button type="button" class="copybtn" id="copyUrl" title="Copy link">⧉</button></div></div>
       </div>
       <div class="grid2">
         <div><label data-i18n="f.price">Price (rent)</label><input id="f_price"></div>
@@ -341,12 +411,27 @@
         <label class="checkline" id="c_call_line"><input type="checkbox" id="c_call"><span data-i18n="contactedCall">Contacted by call</span></label>
       </div>
       <hr class="divider">
-      <div class="fieldlabel" data-i18n="f.personalNotes">Personal notes</div>
-      <div class="notetabs">
-        <button class="notetab on" data-note="karl">Karl</button>
-        <button class="notetab" data-note="martin">Martin</button>
+      <div class="fieldlabel" data-i18n="feedTitle">Notes &amp; comments</div>
+      <div id="recapPanel"></div>
+      <div class="feed" id="feed"></div>
+      <div class="composer" id="composer">
+        <div id="replyBar"></div>
+        <div class="composer-top">
+          <span class="hint" data-i18n="postingAs">Posting as</span>
+          <div class="astoggle" id="asToggle">
+            <button type="button" class="aschip karl" data-as="karl"><img class="avatar xs" data-av="karl" alt="">Karl</button>
+            <button type="button" class="aschip martin" data-as="martin"><img class="avatar xs" data-av="martin" alt="">Martin</button>
+          </div>
+        </div>
+        <textarea id="cInput" rows="2" data-i18n-ph="commentPh" placeholder="Write a note about this place…"></textarea>
+        <div class="cmediapend" id="cMediaPend"></div>
+        <div class="composer-actions">
+          <button type="button" class="btn small" id="cAttach">📎 <span data-i18n="attach">Attach</span></button>
+          <input type="file" id="cFile" accept="image/*,video/*" capture="environment" multiple style="display:none">
+          <span class="grow"></span>
+          <button type="button" class="btn primary small" id="cPost" data-i18n="post">Post</button>
+        </div>
       </div>
-      <textarea id="f_notes" style="min-height:90px"></textarea>
       <hr class="divider">
       <div><label data-i18n="f.status">Status</label><select id="f_status"></select></div>
       <div class="grid2">
@@ -405,12 +490,38 @@
     <div class="mhead"><h3 data-i18n="menu">Menu</h3><button class="close" data-close>&times;</button></div>
     <div class="mbody" style="gap:0">
       <button class="menuitem" id="m_add"><span class="mi">＋</span><span data-i18n="add">Add listing</span></button>
+      <button class="menuitem" id="m_recap"><span class="mi">📝</span><span data-i18n="recapMenu">Notes recap</span></button>
+      <button class="menuitem" id="m_identity"><span class="mi">🙂</span><span><span data-i18n="youAre">You are</span><small id="m_identity_who"></small></span></button>
       <button class="menuitem" id="m_crit"><span class="mi">⚙</span><span data-i18n="criteria">Criteria &amp; weights</span></button>
       <button class="menuitem" id="m_share"><span class="mi">🔗</span><span data-i18n="share">Share</span></button>
       <button class="menuitem" id="m_export"><span class="mi">⬇</span><span data-i18n="export">Export</span></button>
       <button class="menuitem" id="m_import"><span class="mi">⬆</span><span data-i18n="import">Import</span></button>
       <button class="menuitem danger" id="m_reset"><span class="mi">↺</span><span><span data-i18n="resetFull">Reset everything</span><small data-i18n="resetSub">Restore the original list</small></span></button>
     </div>
+  </div>
+</div>
+
+<!-- Identity chooser -->
+<div class="overlay" id="idOverlay">
+  <div class="modal">
+    <div class="grab"></div>
+    <div class="mhead"><h3 data-i18n="whoAreYou">Who are you?</h3><button class="close" data-close>&times;</button></div>
+    <div class="mbody">
+      <p class="hint" data-i18n="whoHint">Pick who you are on this device. Your comments and reactions are tagged with this.</p>
+      <div class="idchooser">
+        <button type="button" class="idcard karl" data-id="karl"><img class="avatar lg" data-av="karl" alt="">Karl</button>
+        <button type="button" class="idcard martin" data-id="martin"><img class="avatar lg" data-av="martin" alt="">Martin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Global notes recap -->
+<div class="overlay" id="recapOverlay">
+  <div class="modal">
+    <div class="grab"></div>
+    <div class="mhead"><h3 data-i18n="recapMenu">Notes recap</h3><button class="close" data-close>&times;</button></div>
+    <div class="mbody globrecap" id="globRecap"></div>
   </div>
 </div>
 
@@ -461,6 +572,16 @@ const I18N = {
     photoHint:"Take photos at the viewing, or paste image URLs below.",
     contactedLabel:"Reached out?", contactedEmail:"Contacted by email", contactedCall:"Contacted by call",
     syncSynced:"Synced", syncLocal:"Local only", syncSaving:"Saving…", syncOffline:"Offline", syncConnecting:"Connecting…",
+    feedTitle:"Notes & comments", postingAs:"Posting as", attach:"Attach", post:"Post",
+    commentPh:"Write a note about this place…", noComments:"No notes yet — be the first to post.",
+    reply:"Reply", replyingTo:"Replying to", deleteComment:"Delete", confirmDelComment:"Delete this note?",
+    posted:"Posted", copyLink:"Copy link", copied:"Copied!", nothingCopy:"Nothing to copy", copyManual:"Copy this:",
+    youAre:"You are", youAreNow:"You're now", whoAreYou:"Who are you?",
+    whoHint:"Pick who you are on this device. Your notes and reactions are tagged with this.",
+    recapMenu:"Notes recap", recapTitle:"Recap", recapPosts:"Notes", recapPostsWord:"notes",
+    recapLatest:"Latest", recapTop:"Top", recapQuestions:"Questions",
+    timeNow:"just now", timeMin:"min ago", timeHr:"h ago",
+    storageFull:"Storage full — connect cloud sync to store big videos.",
     status:{tosee:"To see",seen:"Seen",short:"Shortlist",closing:"Closing",reject:"Rejected"},
     crit:{
       price:["Price & value","Value"], size:["Size & layout","Size"], loc:["Location & commute","Location"],
@@ -502,6 +623,16 @@ const I18N = {
     photoHint:"Vyfoť to na prohlídce, nebo níže vlož URL obrázků.",
     contactedLabel:"Kontaktováno?", contactedEmail:"Kontaktováno e-mailem", contactedCall:"Kontaktováno telefonem",
     syncSynced:"Synchronizováno", syncLocal:"Jen lokálně", syncSaving:"Ukládám…", syncOffline:"Offline", syncConnecting:"Připojuji…",
+    feedTitle:"Poznámky a komentáře", postingAs:"Píše", attach:"Příloha", post:"Přidat",
+    commentPh:"Napiš poznámku k tomuto místu…", noComments:"Zatím žádné poznámky — buď první.",
+    reply:"Odpovědět", replyingTo:"Odpověď pro", deleteComment:"Smazat", confirmDelComment:"Smazat tuto poznámku?",
+    posted:"Přidáno", copyLink:"Kopírovat odkaz", copied:"Zkopírováno!", nothingCopy:"Není co kopírovat", copyManual:"Zkopíruj tohle:",
+    youAre:"Jsi", youAreNow:"Teď jsi", whoAreYou:"Kdo jsi?",
+    whoHint:"Vyber, kdo jsi na tomto zařízení. Tvoje poznámky a reakce se takto označí.",
+    recapMenu:"Souhrn poznámek", recapTitle:"Souhrn", recapPosts:"Poznámky", recapPostsWord:"poznámek",
+    recapLatest:"Poslední", recapTop:"Top", recapQuestions:"Otázky",
+    timeNow:"právě teď", timeMin:"min zpět", timeHr:"h zpět",
+    storageFull:"Úložiště plné — zapni cloud pro velká videa.",
     status:{tosee:"K prohlídce",seen:"Prohlédnuto",short:"Užší výběr",closing:"Finišuje",reject:"Zamítnuto"},
     crit:{
       price:["Cena a hodnota","Cena"], size:["Velikost a dispozice","Velikost"], loc:["Lokalita a dojíždění","Lokalita"],
@@ -656,20 +787,61 @@ function critShort(id){const c=I18N[LANG].crit[id];return c?c[1]:null;}
 function statusLabel(id){return I18N[LANG].status[id]||id;}
 
 /* ============================================================
+   Identity (Karl / Martin) + avatars
+============================================================ */
+const AVATARS={karl:"assets/karl.png",martin:"assets/martin.png"};
+const PEOPLE={karl:{name:"Karl"},martin:{name:"Martin"}};
+let me = localStorage.getItem("hh_me")==="martin" ? "martin" : "karl";
+function personId(x){return x==="martin"?"martin":"karl";}
+function personName(id){return (PEOPLE[personId(id)]||{}).name||id;}
+function avatarImg(id,cls){return `<img class="avatar ${cls||"sm"}" src="${AVATARS[personId(id)]}" alt="${esc(personName(id))}">`;}
+function whoBadge(id){id=personId(id);return `<span class="who ${id}">${avatarImg(id,"")}<span>${esc(personName(id))}</span></span>`;}
+function setMe(id){me=personId(id);localStorage.setItem("hh_me",me);refreshMe();}
+function refreshMe(){
+  const im=$("#meImg"); if(im){im.src=AVATARS[me];im.alt=personName(me);}
+  const mb=$("#meBtn"); if(mb) mb.title=t("youAre")+": "+personName(me);
+  const mw=$("#m_identity_who"); if(mw) mw.textContent=personName(me);
+  $$("[data-av]").forEach(x=>{x.src=AVATARS[personId(x.dataset.av)];});
+  $$(".idcard").forEach(c=>c.classList.toggle("on",c.dataset.id===me));
+  refreshComposerAs();
+}
+
+/* ============================================================
+   Comments (feed) helpers
+============================================================ */
+const REACTIONS=["❤️","👍","❓","😅"];
+function cidGen(){return "c"+Math.random().toString(36).slice(2,9)+Date.now().toString(36);}
+function mkComment(author,text,media,parent){return {id:cidGen(),author:personId(author),text:text||"",ts:Date.now(),media:media||[],reactions:{},parent:parent||null};}
+function normalizeComment(c){
+  if(!c.id) c.id=cidGen();
+  c.author=personId(c.author);
+  if(typeof c.text!=="string") c.text=String(c.text||"");
+  if(!c.ts) c.ts=Date.now();
+  if(!Array.isArray(c.media)) c.media=[];
+  c.media=c.media.filter(m=>m&&m.url).map(m=>({type:m.type==="video"?"video":"image",url:m.url}));
+  if(!c.reactions||typeof c.reactions!=="object") c.reactions={};
+  if(c.parent===undefined) c.parent=null;
+  return c;
+}
+
+/* ============================================================
    State + migration
 ============================================================ */
 function normalizeListing(l){
   if(!l.scores) l.scores={};
   if(!l.contact) l.contact={};
   if(!l.photos) l.photos=[];
-  if(!l.notes || typeof l.notes!=="object"){
-    // migrate old single-string note into a shared description + empty personal notes
-    const old = typeof l.notes==="string"?l.notes:"";
-    if(old && !l.desc) l.desc=old;
-    l.notes={karl:"",martin:""};
+  if(!Array.isArray(l.comments)) l.comments=[];
+  // migrate old single-string note into the shared description
+  if(typeof l.notes==="string"){ if(l.notes && !l.desc) l.desc=l.notes; l.notes=null; }
+  // migrate old per-person notes into the comment feed (once)
+  if(l.notes && typeof l.notes==="object" && !l._notesMigrated){
+    if(l.notes.karl && l.notes.karl.trim()) l.comments.push(mkComment("karl",l.notes.karl.trim()));
+    if(l.notes.martin && l.notes.martin.trim()) l.comments.push(mkComment("martin",l.notes.martin.trim()));
+    l._notesMigrated=true;
   }
-  if(l.notes.karl==null) l.notes.karl="";
-  if(l.notes.martin==null) l.notes.martin="";
+  l.notes=null;
+  l.comments.forEach(normalizeComment);
   if(!l.contacted || typeof l.contacted!=="object") l.contacted={email:false,call:false};
   l.contacted.email=!!l.contacted.email; l.contacted.call=!!l.contacted.call;
   return l;
@@ -689,7 +861,7 @@ let supa=null, spaceId=null, cloudOn=false, applyingRemote=false, pushTimer=null
 const myId = Math.random().toString(36).slice(2)+Date.now().toString(36);
 
 function load(){try{return JSON.parse(localStorage.getItem("househunt"))}catch(e){return null}}
-function save(){localStorage.setItem("househunt",JSON.stringify(state));renderStats(); if(!applyingRemote) cloudPush();}
+function save(){try{localStorage.setItem("househunt",JSON.stringify(state));}catch(e){console.warn("local save failed:",e&&e.message);toast(t("storageFull"));}renderStats(); if(!applyingRemote) cloudPush();}
 
 let state = load();
 if(!state){ state=freshState(); }
@@ -724,8 +896,10 @@ function sorted(list){
   if(state.sort==="total") arr.sort((a,b)=>(scoreOf(b).pct??-1)-(scoreOf(a).pct??-1));
   return arr;
 }
-function hasNotes(l){return (l.notes&&(l.notes.karl||l.notes.martin))?true:false;}
+function hasNotes(l){return !!(l.comments&&l.comments.length);}
+function commentCount(l){return (l.comments||[]).length;}
 function contactedHtml(l){const c=l.contacted||{};let s="";if(c.email)s+=`<span class="cbadge" title="${esc(t("contactedEmail"))}">✉️</span>`;if(c.call)s+=`<span class="cbadge" title="${esc(t("contactedCall"))}">📞</span>`;return s;}
+function commenterAvatars(l){const a=[...new Set((l.comments||[]).map(c=>c.author))];return a.map(id=>avatarImg(id,"xs")).join("");}
 
 /* ============================================================
    i18n application
@@ -733,6 +907,7 @@ function contactedHtml(l){const c=l.contacted||{};let s="";if(c.email)s+=`<span 
 function applyI18n(){
   document.documentElement.lang = LANG;
   $$("[data-i18n]").forEach(el=>{el.textContent=t(el.getAttribute("data-i18n"));});
+  $$("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.getAttribute("data-i18n-ph"));});
   $$("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===LANG));
   // dynamic placeholders
   $("#f_title").placeholder = LANG==="cz"?"např. Rodinný dům, Babice u Rosic":"e.g. Family house, Babice u Rosic";
@@ -745,7 +920,7 @@ function applyI18n(){
   $("#f_cemail").placeholder = "agent@agency.cz";
   $("#newCrit").placeholder = LANG==="cz"?"např. Pracovna, tichá ulice…":"e.g. Home office, quiet street…";
   $("#importText").placeholder = LANG==="cz"?"Sem vlož exportovaný JSON nebo odkaz…":"Paste exported JSON or share link here…";
-  updateNotePlaceholder();
+  refreshMe();
   setSync(syncState);
 }
 function setLang(l){
@@ -919,6 +1094,7 @@ function renderCards(root){
     card.innerHTML=`
       <div class="photo" ${bg} data-photo="${l.id}">
         <div class="heart">${l.status==="short"?"♥":"🤍"}</div>
+        ${l.url?`<button class="copychip" data-copy="${esc(l.url)}" title="${esc(t("copyLink"))}">⧉</button>`:""}
         ${l.photos.length>1?`<span class="cnt">📷 ${l.photos.length}</span>`:""}
       </div>
       <div class="body">
@@ -928,7 +1104,7 @@ function renderCards(root){
         ${tx(l.price)?`<div class="price"><b>${esc(tx(l.price))}</b></div>`:""}
         <div class="pills">
           <span class="pill" style="background:${col}1a;color:${col}"><span class="dot" style="background:${col}"></span>${esc(statusLabel(l.status))}</span>
-          ${hasNotes(l)?`<span class="notemark">📝 ${esc(t("noteBy"))}</span>`:""}
+          ${hasNotes(l)?`<span class="notemark">📝 ${commentCount(l)}</span><span class="cardwho">${commenterAvatars(l)}</span>`:""}
           ${contactedHtml(l)}
         </div>
       </div>`;
@@ -936,6 +1112,7 @@ function renderCards(root){
   });
   root.appendChild(wrap);
   $$("[data-photo]",wrap).forEach(p=>p.onclick=(e)=>{e.stopPropagation();openLightbox(p.dataset.photo,0);});
+  $$("[data-copy]",wrap).forEach(b=>b.onclick=(e)=>{e.stopPropagation();copyText(b.dataset.copy);});
   $$("[data-open]",wrap).forEach(c=>c.onclick=()=>openListing(c.dataset.open));
 }
 
@@ -981,7 +1158,7 @@ function renderBoard(root){
     items.forEach(l=>{
       const s=scoreOf(l);
       const m=document.createElement("div"); m.className="mini"; m.draggable=true; m.dataset.id=l.id;
-      m.innerHTML=`<span class="sc" style="color:${scoreColor(s.pct)}">${s.pct==null?"—":s.pct}</span><b>${esc(tx(l.title)||"—")}</b><div class="m">${esc(tx(l.loc)||"")}</div>${(hasNotes(l)||l.contacted&&(l.contacted.email||l.contacted.call))?`<div class="m" style="margin-top:5px">${hasNotes(l)?"📝 ":""}${contactedHtml(l)}</div>`:""}`;
+      m.innerHTML=`<span class="sc" style="color:${scoreColor(s.pct)}">${s.pct==null?"—":s.pct}</span><b>${esc(tx(l.title)||"—")}</b><div class="m">${esc(tx(l.loc)||"")}</div>${(hasNotes(l)||l.contacted&&(l.contacted.email||l.contacted.call))?`<div class="m cardwho" style="margin-top:5px;align-items:center">${hasNotes(l)?"📝 "+commentCount(l)+" "+commenterAvatars(l)+" ":""}${contactedHtml(l)}</div>`:""}`;
       m.onclick=()=>{if(!m._drag)openListing(l.id);};
       col.appendChild(m);
     });
@@ -1038,11 +1215,10 @@ function enableBoardDrag(root){
 /* ============================================================
    Listing modal
 ============================================================ */
-let editingId=null, noteWho="karl", noteBuf={karl:"",martin:""};
-function updateNotePlaceholder(){ $("#f_notes").placeholder=t("notePlaceholder"); }
+let editingId=null;
 function openListing(id){
   editingId=id||null;
-  const l=id?state.listings.find(x=>x.id===id):{title:"",loc:"",url:"",price:"",size:"",desc:"",notes:{karl:"",martin:""},photos:[],status:"tosee",scores:{},contact:{}};
+  const l=id?state.listings.find(x=>x.id===id):{title:"",loc:"",url:"",price:"",size:"",desc:"",comments:[],photos:[],status:"tosee",scores:{},contact:{}};
   $("#lmTitle").textContent=id?t("editTitle"):t("addTitle");
   $("#f_title").value=tx(l.title)||"";$("#f_loc").value=tx(l.loc)||"";$("#f_url").value=l.url||"";
   $("#f_price").value=tx(l.price)||"";$("#f_size").value=tx(l.size)||"";$("#f_desc").value=tx(l.desc)||"";
@@ -1050,9 +1226,9 @@ function openListing(id){
   const c=l.contact||{}; $("#f_cagency").value=c.agency||"";$("#f_cname").value=c.name||"";$("#f_cphone").value=c.phone||"";$("#f_cemail").value=c.email||"";
   const sel=$("#f_status"); sel.innerHTML=STATUS_IDS.map(s=>`<option value="${s}" ${s===l.status?"selected":""}>${esc(statusLabel(s))}</option>`).join("");
   $("#deleteListing").style.display=id?"inline-flex":"none";
-  // notes (per person)
-  noteBuf={karl:(l.notes&&l.notes.karl)||"",martin:(l.notes&&l.notes.martin)||""};
-  noteWho="karl"; setNoteTab("karl");
+  // comment feed
+  resetComposer();
+  renderFeed(editingId);
   // contacted checkboxes
   const cd=l.contacted||{}; $("#c_email").checked=!!cd.email; $("#c_call").checked=!!cd.call;
   refreshCheckline();
@@ -1074,11 +1250,9 @@ function openListing(id){
 
   // collect current form into a listing data object
   function collect(){
-    noteBuf[noteWho]=$("#f_notes").value; // capture current tab
     const photos=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
     return {title:$("#f_title").value.trim(),loc:$("#f_loc").value.trim(),url:$("#f_url").value.trim(),
       price:$("#f_price").value.trim(),size:$("#f_size").value.trim(),desc:$("#f_desc").value.trim(),
-      notes:{karl:noteBuf.karl.trim(),martin:noteBuf.martin.trim()},
       photos,status:sel.value,scores:tmp,
       contacted:{email:$("#c_email").checked,call:$("#c_call").checked},
       contact:{agency:$("#f_cagency").value.trim(),name:$("#f_cname").value.trim(),phone:$("#f_cphone").value.trim(),email:$("#f_cemail").value.trim()}};
@@ -1107,6 +1281,21 @@ function openListing(id){
     finally{ btn.disabled=false; btn.innerHTML=html; e.target.value=""; }
   };
 
+  // copy listing link
+  $("#copyUrl").onclick=()=>copyText($("#f_url").value.trim());
+
+  // comment composer
+  $("#cAttach").onclick=()=>$("#cFile").click();
+  $("#cFile").onchange=async(e)=>{ await handleComposerFiles(e.target.files); e.target.value=""; };
+  $("#cPost").onclick=()=>{
+    const text=$("#cInput").value.trim();
+    if(!text && !composerMedia.length) return;
+    if(!editingId) commit(false);            // create listing first so the note attaches
+    addComment(editingId, mkComment(composerAs,text,composerMedia.slice(),composerReplyTo));
+    resetComposer(); renderFeed(editingId); refreshBg();
+    toast(t("posted"));
+  };
+
   $("#saveListing").onclick=()=>commit(true);
   $("#deleteListing").onclick=()=>{if(confirm(t("confirmDelete"))){state.listings=state.listings.filter(x=>x.id!==editingId);save();render();closeOverlays();}};
 }
@@ -1117,13 +1306,159 @@ function refreshCheckline(){
   $("#c_email_line").classList.toggle("on",e&&e.checked);
   $("#c_call_line").classList.toggle("on",c&&c.checked);
 }
-function setNoteTab(who){
-  noteBuf[noteWho]=$("#f_notes").value!==undefined&&noteWho?($("#f_notes").value):noteBuf[noteWho];
-  noteWho=who;
-  $$(".notetab").forEach(b=>b.classList.toggle("on",b.dataset.note===who));
-  $("#f_notes").value=noteBuf[who]||"";
+/* ============================================================
+   Comment feed (post / reply / react / media) + recap
+============================================================ */
+let composerAs=me, composerReplyTo=null, composerMedia=[];
+function findListing(id){return state.listings.find(l=>l.id===id);}
+function afterFeedChange(){ if(editingId) renderFeed(editingId); refreshBg(); }
+function refreshBg(){ if(state.view!=="swipe") render(); else renderStats(); }
+
+function addComment(listingId,c){ const l=findListing(listingId); if(!l)return; if(!Array.isArray(l.comments))l.comments=[]; l.comments.push(normalizeComment(c)); save(); }
+function deleteComment(listingId,commentId){
+  const l=findListing(listingId); if(!l)return;
+  l.comments=(l.comments||[]).filter(c=>c.id!==commentId && c.parent!==commentId);
+  save(); afterFeedChange();
 }
-$$(".notetab").forEach(b=>b.onclick=()=>{noteBuf[noteWho]=$("#f_notes").value;setNoteTab(b.dataset.note);});
+function toggleReaction(listingId,commentId,emoji){
+  const l=findListing(listingId); if(!l)return;
+  const c=(l.comments||[]).find(x=>x.id===commentId); if(!c)return;
+  if(!c.reactions[emoji]) c.reactions[emoji]=[];
+  const arr=c.reactions[emoji], i=arr.indexOf(me);
+  if(i>=0) arr.splice(i,1); else arr.push(me);
+  if(!arr.length) delete c.reactions[emoji];
+  save(); afterFeedChange();
+}
+
+function fmtTime(ts){
+  const d=new Date(ts), now=Date.now(), diff=(now-ts)/1000;
+  if(diff<60) return t("timeNow");
+  if(diff<3600) return Math.floor(diff/60)+" "+t("timeMin");
+  if(diff<86400) return Math.floor(diff/3600)+" "+t("timeHr");
+  return d.toLocaleDateString(LANG==="cz"?"cs-CZ":"en-GB",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString(LANG==="cz"?"cs-CZ":"en-GB",{hour:"2-digit",minute:"2-digit"});
+}
+function mediaHtml(media,cls){
+  return (media||[]).map((m,i)=>m.type==="video"
+    ? `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>`
+    : `<img src="${esc(m.url)}" data-cmedia="${esc(m.url)}" alt="">`).join("");
+}
+function reactionsHtml(c){
+  return REACTIONS.map(e=>{
+    const arr=c.reactions[e]||[], n=arr.length, mine=arr.indexOf(me)>=0;
+    const names=arr.map(personName).join(", ");
+    return `<button type="button" class="rbtn ${mine?"on":""}" data-react="${c.id}|${e}" title="${esc(names)}">${e}${n?` <span class="rc">${n}</span>`:""}</button>`;
+  }).join("");
+}
+function commentHtml(c,isReply){
+  const media=c.media&&c.media.length?`<div class="cmedia">${mediaHtml(c.media)}</div>`:"";
+  return `<div class="cmt" data-cmt="${c.id}">
+    ${avatarImg(c.author,isReply?"sm":"md")}
+    <div class="cbubble">
+      <div class="chead">${whoBadge(c.author)}<span class="ctime">${esc(fmtTime(c.ts))}</span></div>
+      ${c.text?`<p class="ctext">${esc(c.text)}</p>`:""}
+      ${media}
+      <div class="cactions">
+        ${reactionsHtml(c)}
+        ${isReply?"":`<button type="button" class="caction" data-reply="${c.id}">↩︎ ${esc(t("reply"))}</button>`}
+        <button type="button" class="caction del" data-delcmt="${c.id}">${esc(t("deleteComment"))}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderFeed(listingId){
+  const l=findListing(listingId);
+  const feed=$("#feed"); const recap=$("#recapPanel");
+  if(!feed) return;
+  const comments=(l&&l.comments)?l.comments:[];
+  recap.innerHTML = comments.length?recapHtml(l):"";
+  if(!comments.length){ feed.innerHTML=`<div class="noposts">${esc(t("noComments"))}</div>`; wireFeed(listingId); return; }
+  const tops=comments.filter(c=>!c.parent).sort((a,b)=>a.ts-b.ts);
+  feed.innerHTML=tops.map(c=>{
+    const replies=comments.filter(r=>r.parent===c.id).sort((a,b)=>a.ts-b.ts);
+    const repHtml=replies.length?`<div class="replies">${replies.map(r=>commentHtml(r,true)).join("")}</div>`:"";
+    return `<div class="thread">${commentHtml(c,false)}${repHtml}</div>`;
+  }).join("");
+  wireFeed(listingId);
+}
+function wireFeed(listingId){
+  const feed=$("#feed");
+  $$("[data-react]",feed).forEach(b=>b.onclick=()=>{const[id,e]=b.dataset.react.split("|");toggleReaction(listingId,id,e);});
+  $$("[data-delcmt]",feed).forEach(b=>b.onclick=()=>{ if(confirm(t("confirmDelComment"))) deleteComment(listingId,b.dataset.delcmt); });
+  $$("[data-reply]",feed).forEach(b=>b.onclick=()=>startReply(listingId,b.dataset.reply));
+  $$("[data-cmedia]",feed).forEach(img=>img.onclick=()=>openLightboxUrls([img.dataset.cmedia],0));
+}
+
+/* recap (per listing) */
+function recapHtml(l){
+  const cs=l.comments||[]; if(!cs.length) return "";
+  const byK=cs.filter(c=>c.author==="karl").length, byM=cs.filter(c=>c.author==="martin").length;
+  const questions=cs.filter(c=>(c.reactions["❓"]&&c.reactions["❓"].length) || /\?/.test(c.text)).slice(-3);
+  let top=null,topN=-1;
+  cs.forEach(c=>{const n=Object.values(c.reactions).reduce((a,x)=>a+x.length,0); if(n>topN){topN=n;top=c;}});
+  const last=cs.slice().sort((a,b)=>b.ts-a.ts)[0];
+  const snip=s=>{s=(s||"").replace(/\s+/g," ").trim(); return s.length>90?s.slice(0,90)+"…":s;};
+  let rows="";
+  rows+=`<div class="rrow"><span class="k">${esc(t("recapPosts"))}</span><span class="chipcount">${whoBadge("karl")} ${byK} · ${whoBadge("martin")} ${byM}</span></div>`;
+  if(last&&last.text) rows+=`<div class="rrow"><span class="k">${esc(t("recapLatest"))}</span><span>${esc(snip(last.text))}</span></div>`;
+  if(top&&topN>0&&top.text) rows+=`<div class="rrow"><span class="k">${esc(t("recapTop"))}</span><span>${esc(snip(top.text))} <span class="muted">(${topN})</span></span></div>`;
+  if(questions.length) rows+=`<div class="rrow"><span class="k">${esc(t("recapQuestions"))}</span><span class="q">${questions.map(q=>esc(snip(q.text))).join("<br>")}</span></div>`;
+  return `<div class="recap"><h4>✨ ${esc(t("recapTitle"))}</h4>${rows}</div>`;
+}
+
+/* composer */
+function resetComposer(){ composerReplyTo=null; composerMedia=[]; composerAs=me; const ci=$("#cInput"); if(ci)ci.value=""; renderComposerMedia(); renderReplyBar(); refreshComposerAs(); }
+function refreshComposerAs(){ $$("#asToggle .aschip").forEach(b=>b.classList.toggle("on",b.dataset.as===composerAs)); }
+function renderReplyBar(){
+  const rb=$("#replyBar"); if(!rb)return;
+  if(!composerReplyTo){ rb.innerHTML=""; return; }
+  const l=findListing(editingId); const c=l&&(l.comments||[]).find(x=>x.id===composerReplyTo);
+  rb.innerHTML=`<div class="replybar">${esc(t("replyingTo"))} <b>${esc(c?personName(c.author):"")}</b><button type="button" id="cancelReply">✕</button></div>`;
+  $("#cancelReply").onclick=()=>{ composerReplyTo=null; renderReplyBar(); };
+}
+function startReply(listingId,commentId){ composerReplyTo=commentId; renderReplyBar(); const ci=$("#cInput"); if(ci){ci.focus();} }
+function renderComposerMedia(){
+  const box=$("#cMediaPend"); if(!box)return;
+  box.innerHTML=composerMedia.map((m,i)=>`<div class="pe">${m.type==="video"?`<video src="${esc(m.url)}"></video>`:`<img src="${esc(m.url)}">`}<button type="button" class="pdel" data-cm="${i}">×</button></div>`).join("");
+  $$("#cMediaPend .pdel").forEach(b=>b.onclick=()=>{ composerMedia.splice(+b.dataset.cm,1); renderComposerMedia(); });
+}
+async function handleComposerFiles(fileList){
+  const files=[...(fileList||[])]; if(!files.length)return;
+  const btn=$("#cAttach"); const html=btn.innerHTML; btn.disabled=true; btn.textContent="⏳";
+  try{ const media=await uploadMedia(files); composerMedia=composerMedia.concat(media); renderComposerMedia(); }
+  catch(e){ console.warn(e); toast(t("uploadErr")); }
+  finally{ btn.disabled=false; btn.innerHTML=html; }
+}
+
+/* copy to clipboard */
+async function copyText(txt){
+  if(!txt){ toast(t("nothingCopy")); return; }
+  try{ await navigator.clipboard.writeText(txt); toast(t("copied")); }
+  catch(e){ try{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast(t("copied")); }catch(_){ prompt(t("copyManual"),txt); } }
+}
+
+/* global recap across all listings */
+function openGlobalRecap(){
+  const box=$("#globRecap");
+  const withNotes=state.listings.filter(l=>(l.comments||[]).length);
+  if(!withNotes.length){ box.innerHTML=`<div class="noposts">${esc(t("noComments"))}</div>`; }
+  else{
+    const totalK=state.listings.reduce((a,l)=>a+(l.comments||[]).filter(c=>c.author==="karl").length,0);
+    const totalM=state.listings.reduce((a,l)=>a+(l.comments||[]).filter(c=>c.author==="martin").length,0);
+    let html=`<div class="recap"><h4>✨ ${esc(t("recapTitle"))}</h4><div class="rrow"><span class="k">${esc(t("recapPosts"))}</span><span class="chipcount">${whoBadge("karl")} ${totalK} · ${whoBadge("martin")} ${totalM}</span></div></div>`;
+    html+=withNotes.map(l=>{
+      const cs=l.comments||[];
+      const q=cs.filter(c=>(c.reactions["❓"]&&c.reactions["❓"].length)||/\?/.test(c.text)).length;
+      const last=cs.slice().sort((a,b)=>b.ts-a.ts)[0];
+      const snip=(last&&last.text||"").replace(/\s+/g," ").trim();
+      return `<div class="gitem" data-openl="${l.id}"><h5>${esc(tx(l.title)||"—")} <span class="muted" style="font-weight:600">· ${cs.length} ${esc(t("recapPostsWord"))}</span></h5>
+        ${snip?`<div class="rrow"><span class="k">${esc(t("recapLatest"))}</span><span>${esc(snip.length>110?snip.slice(0,110)+"…":snip)}</span></div>`:""}
+        ${q?`<div class="rrow"><span class="k">${esc(t("recapQuestions"))}</span><span>${q}</span></div>`:""}</div>`;
+    }).join("");
+    box.innerHTML=html;
+    $$("[data-openl]",box).forEach(el=>el.onclick=()=>{ closeOverlays(); openListing(el.dataset.openl); });
+  }
+  openOverlay("recapOverlay");
+}
 function updatePhotoPrev(){
   const urls=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
   $("#photoPrev").innerHTML=urls.map((u,i)=>`<div class="pe"><img src="${esc(u)}"><button type="button" class="pdel" data-i="${i}" title="✕">×</button></div>`).join("");
@@ -1161,6 +1496,7 @@ $("#addCrit").onclick=()=>{
 ============================================================ */
 let lbList=[],lbIdx=0;
 function openLightbox(id,idx){const l=state.listings.find(x=>x.id===id);if(!l||!l.photos.length)return;lbList=l.photos;lbIdx=idx||0;showLb();$("#lightbox").classList.add("open");}
+function openLightboxUrls(urls,idx){if(!urls||!urls.length)return;lbList=urls;lbIdx=idx||0;showLb();$("#lightbox").classList.add("open");}
 function showLb(){$("#lbImg").src=lbList[lbIdx];$("#lbCount").textContent=`${lbIdx+1} / ${lbList.length}`;}
 $("#lbPrev").onclick=()=>{lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb();};
 $("#lbNext").onclick=()=>{lbIdx=(lbIdx+1)%lbList.length;showLb();};
@@ -1264,6 +1600,7 @@ function applyRemote(rd){
     if(Array.isArray(rd.seededUrls)) state.seededUrls=rd.seededUrls;
     localStorage.setItem("househunt",JSON.stringify(state));
     render();
+    if(editingId && $("#listingOverlay").classList.contains("open")) renderFeed(editingId);
   }finally{ applyingRemote=false; }
 }
 function cloudPush(){
@@ -1345,6 +1682,26 @@ async function uploadPhotos(fileList){
   }
   return urls;
 }
+async function uploadOne(file){
+  const isVideo=file.type&&file.type.startsWith("video/");
+  let blob=file, ctype=file.type||"application/octet-stream", ext=isVideo?"mp4":"jpg";
+  if(!isVideo){ try{ blob=await compressImage(file); ctype="image/jpeg"; ext="jpg"; }catch(e){ blob=file; } }
+  if(cloudOn&&supa){
+    try{
+      const path=spaceId+"/"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+"."+ext;
+      const {error}=await supa.storage.from("photos").upload(path,blob,{contentType:ctype,upsert:false});
+      if(error) throw error;
+      return {type:isVideo?"video":"image", url:supa.storage.from("photos").getPublicUrl(path).data.publicUrl};
+    }catch(e){ console.warn("media upload failed, storing locally:",e.message||e); }
+  }
+  return {type:isVideo?"video":"image", url:await blobToDataURL(blob)};
+}
+async function uploadMedia(fileList){
+  const files=[...fileList].filter(f=>f.type&&(f.type.startsWith("image/")||f.type.startsWith("video/")));
+  const out=[];
+  for(const f of files){ out.push(await uploadOne(f)); }
+  return out;
+}
 
 /* ============================================================
    Toast
@@ -1371,6 +1728,11 @@ $("#m_share").onclick=()=>{closeOverlays();doShare();};
 $("#m_export").onclick=()=>{closeOverlays();doExport();};
 $("#m_import").onclick=()=>{closeOverlays();$("#importText").value="";openOverlay("importOverlay");};
 $("#m_reset").onclick=doReset;
+$("#m_recap").onclick=()=>{closeOverlays();openGlobalRecap();};
+$("#m_identity").onclick=()=>{closeOverlays();openOverlay("idOverlay");};
+$("#meBtn").onclick=()=>openOverlay("idOverlay");
+$$("#idOverlay .idcard").forEach(c=>c.onclick=()=>{ setMe(c.dataset.id); toast(t("youAreNow")+" "+personName(me)); closeOverlays(); });
+$$("#asToggle .aschip").forEach(b=>b.onclick=()=>{ composerAs=personId(b.dataset.as); refreshComposerAs(); });
 $$("#langToggle button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
 // auto-save listing edits (existing listings) as fields change

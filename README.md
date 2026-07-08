@@ -13,7 +13,14 @@ The whole app is a single self-contained `index.html` — no build step. It work
 - **Bilingual** — full EN/CZ localization of the whole UI *and* the seed listing content. Toggle in the header; the choice is remembered.
 - **Live cloud sync (optional)** — via Supabase, notes/photos/scores sync in real time between devices. Works offline-first and falls back to local-only if the cloud isn't configured. A header pill shows sync status.
 - **Photo capture** — take photos at a viewing (or pick from the gallery); images are compressed in-browser and uploaded to cloud storage (or stored locally when offline).
-- **Per-person notes** — separate Karl and Martin note tabs on every listing, auto-saved as you type.
+- **Notes feed (comments)** — each listing has a chat-style feed instead of a plain notebox:
+  - Post comments tagged as **Karl or Martin** (with profile-photo avatars), each timestamped.
+  - **Reactions** — ❤️ 👍 ❓ 😅 on any comment, showing who reacted.
+  - **Threaded replies** — reply directly under any post.
+  - **Photos & videos in-thread** — attach media to a comment; images open in the lightbox, videos play inline.
+  - **Recap** — an auto-generated high-level summary per listing (counts per person, latest, most-reacted, open questions), plus a global **Notes recap** across all listings from the menu.
+- **Identity & badges** — pick who you are (Karl / Martin) on each device via the header avatar; comments, reactions and card badges show who did what.
+- **Copy to clipboard** — one-tap copy of a listing's link (on cards and in the edit form).
 - **"Reached out?" checkboxes** — mark each place as contacted by email and/or call, shown as badges on the cards and board.
 - **Weighted scoring** — rate each place 1–5 on configurable criteria; get a score out of 100.
 - **Reset & remove** — reset everything back to the original list, or delete individual listings.
