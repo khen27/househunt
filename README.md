@@ -11,11 +11,12 @@ The whole app is a single self-contained `index.html` — no build step. It work
 - **Compare view** — spreadsheet-style grid with tap-to-score weighted criteria.
 - **Board view** — Kanban pipeline (To see → Seen → Shortlist → Closing → Rejected) with drag & drop.
 - **Bilingual** — full EN/CZ localization of the whole UI *and* the seed listing content. Toggle in the header; the choice is remembered.
+- **Light & dark themes** — a polished dark mode with a header toggle (🌙 / ☀️); remembers your choice and respects your system preference by default.
 - **Live cloud sync (optional)** — via Supabase, notes/photos/scores sync in real time between devices. Works offline-first and falls back to local-only if the cloud isn't configured. A header pill shows sync status.
 - **Photo capture** — take photos at a viewing (or pick from the gallery); images are compressed in-browser and uploaded to cloud storage (or stored locally when offline).
-- **Notes feed (comments)** — each listing has a chat-style feed instead of a plain notebox:
+- **Notes feed (comments)** — each listing has an Instagram-style feed instead of a plain notebox:
   - Post comments tagged as **Karl or Martin** (with profile-photo avatars), each timestamped.
-  - **Reactions** — ❤️ 👍 ❓ 😅 on any comment, showing who reacted.
+  - **Like & react** — tap the heart (or **double-tap a post** for the heart-burst animation), plus ❤️ 👍 ❓ 😅 reactions via the reaction picker, with a "liked by" line.
   - **Threaded replies** — reply directly under any post.
   - **Photos & videos in-thread** — attach media to a comment; images open in the lightbox, videos play inline.
   - **Recap** — an auto-generated high-level summary per listing (counts per person, latest, most-reacted, open questions), plus a global **Notes recap** across all listings from the menu.
