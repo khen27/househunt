@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>House Hunt — Karl &amp; Martin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root{
     --bg:#f7f7f7; --card:#ffffff; --card2:#fafafa;
@@ -191,8 +192,27 @@
   .rate button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font-weight:700}
   .rate button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
   .wsel{width:78px}
-  .photos-edit{display:flex;gap:8px;flex-wrap:wrap}
-  .photos-edit img{width:74px;height:56px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+  .photos-edit{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .photos-edit .pe{position:relative}
+  .photos-edit img{width:74px;height:56px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block}
+  .photos-edit .pdel{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:none;
+    background:var(--bad);color:#fff;font-size:14px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .uploadrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .uploadrow .btn{flex:none}
+  .contactrow{display:flex;flex-direction:column;gap:10px}
+  .checkline{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line2);border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;background:var(--card)}
+  .checkline input{width:20px;height:20px;flex:none;accent-color:var(--good)}
+  .checkline.on{border-color:var(--good);background:#12b76a12}
+  .cbadge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--good)}
+  /* sync indicator */
+  .syncpill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;color:var(--muted);flex:none;cursor:pointer}
+  .syncdot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+  .syncpill.synced .syncdot{background:var(--good)} .syncpill.synced{color:var(--good)}
+  .syncpill.saving .syncdot{background:var(--mid);animation:pulse 1s infinite} .syncpill.saving{color:var(--mid)}
+  .syncpill.connecting .syncdot{background:var(--mid);animation:pulse 1s infinite}
+  .syncpill.offline .syncdot,.syncpill.off .syncdot{background:var(--muted)}
+  @keyframes pulse{50%{opacity:.35}}
+  @media(max-width:560px){ .syncpill .synctxt{display:none} .syncpill{padding:8px} }
   .hint{color:var(--muted);font-size:12.5px}
   .divider{border:none;border-top:1px solid var(--line);margin:2px 0}
   .fieldlabel{font-size:14px;color:var(--txt);font-weight:700;margin-bottom:2px}
@@ -254,6 +274,7 @@
       <button class="tab" data-view="table"><span>📊</span><span data-i18n="nav.compare">Compare</span></button>
       <button class="tab" data-view="board"><span>🗂️</span><span data-i18n="nav.board">Board</span></button>
     </div>
+    <div class="syncpill off" id="syncPill" title=""><span class="syncdot"></span><span class="synctxt" id="syncTxt"></span></div>
     <div class="lang" id="langToggle">
       <button data-lang="en">EN</button>
       <button data-lang="cz">CZ</button>
@@ -303,11 +324,22 @@
         <div><label data-i18n="f.size">Size</label><input id="f_size"></div>
       </div>
       <div>
-        <label data-i18n="f.photos">Photos — paste image URLs (one per line)</label>
-        <textarea id="f_photos"></textarea>
+        <label data-i18n="f.photos">Photos</label>
+        <div class="uploadrow">
+          <button type="button" class="btn primary" id="photoUploadBtn">📷 <span data-i18n="uploadPhoto">Upload / take photo</span></button>
+          <span class="hint" id="photoHint" data-i18n="photoHint">Take photos at the viewing, or paste image URLs below.</span>
+        </div>
+        <input type="file" id="photoUpload" accept="image/*" capture="environment" multiple style="display:none">
         <div class="photos-edit" id="photoPrev"></div>
+        <textarea id="f_photos" style="margin-top:10px;min-height:44px"></textarea>
       </div>
       <div><label data-i18n="f.desc">Description</label><textarea id="f_desc"></textarea></div>
+      <hr class="divider">
+      <div class="fieldlabel" data-i18n="contactedLabel">Reached out?</div>
+      <div class="contactrow">
+        <label class="checkline" id="c_email_line"><input type="checkbox" id="c_email"><span data-i18n="contactedEmail">Contacted by email</span></label>
+        <label class="checkline" id="c_call_line"><input type="checkbox" id="c_call"><span data-i18n="contactedCall">Contacted by call</span></label>
+      </div>
       <hr class="divider">
       <div class="fieldlabel" data-i18n="f.personalNotes">Personal notes</div>
       <div class="notetabs">
@@ -405,7 +437,7 @@ const I18N = {
     resetFull:"Reset everything", resetSub:"Restore the original list",
     addTitle:"Add listing", editTitle:"Edit listing",
     "f.title":"Name / title","f.loc":"Location","f.url":"Link (sreality etc.)","f.price":"Price (rent)","f.size":"Size",
-    "f.photos":"Photos — paste image URLs (one per line)","f.desc":"Description","f.personalNotes":"Personal notes",
+    "f.photos":"Photos","f.desc":"Description","f.personalNotes":"Personal notes",
     "f.status":"Status","f.agency":"Agency","f.agent":"Agent name","f.phone":"Phone","f.email":"Email",
     "f.scoreIt":"Score it (tap 1–5, leave blank if unknown)",
     delete:"Delete", save:"Save", done:"Done", cancel:"Cancel", loadIt:"Load it",
@@ -425,6 +457,10 @@ const I18N = {
     imported:"Loaded {n} listings.", importErr:"Couldn't read that. Paste the exported text or a share link.",
     confirmShared:"This link contains a shared house list. Load it? (replaces your current list)",
     scoreLabel:"Score", added:"Shortlisted ♥", passed:"Passed", undone:"Undone", saved:"Saved", resetDone:"Reset done",
+    uploadPhoto:"Upload / take photo", uploading:"Uploading…", uploadErr:"Upload failed — check your connection.",
+    photoHint:"Take photos at the viewing, or paste image URLs below.",
+    contactedLabel:"Reached out?", contactedEmail:"Contacted by email", contactedCall:"Contacted by call",
+    syncSynced:"Synced", syncLocal:"Local only", syncSaving:"Saving…", syncOffline:"Offline", syncConnecting:"Connecting…",
     status:{tosee:"To see",seen:"Seen",short:"Shortlist",closing:"Closing",reject:"Rejected"},
     crit:{
       price:["Price & value","Value"], size:["Size & layout","Size"], loc:["Location & commute","Location"],
@@ -442,7 +478,7 @@ const I18N = {
     resetFull:"Resetovat vše", resetSub:"Obnovit původní seznam",
     addTitle:"Přidat nabídku", editTitle:"Upravit nabídku",
     "f.title":"Název","f.loc":"Lokalita","f.url":"Odkaz (sreality apod.)","f.price":"Cena (nájem)","f.size":"Velikost",
-    "f.photos":"Fotky — vlož URL obrázků (jedna na řádek)","f.desc":"Popis","f.personalNotes":"Osobní poznámky",
+    "f.photos":"Fotky","f.desc":"Popis","f.personalNotes":"Osobní poznámky",
     "f.status":"Stav","f.agency":"Realitka","f.agent":"Jméno makléře","f.phone":"Telefon","f.email":"E-mail",
     "f.scoreIt":"Ohodnoť (klepni 1–5, nech prázdné pokud nevíš)",
     delete:"Smazat", save:"Uložit", done:"Hotovo", cancel:"Zrušit", loadIt:"Načíst",
@@ -462,6 +498,10 @@ const I18N = {
     imported:"Načteno {n} nabídek.", importErr:"Nepovedlo se to načíst. Vlož exportovaný text nebo odkaz.",
     confirmShared:"Tento odkaz obsahuje sdílený seznam domů. Načíst? (nahradí aktuální seznam)",
     scoreLabel:"Skóre", added:"V užším výběru ♥", passed:"Zamítnuto", undone:"Vráceno", saved:"Uloženo", resetDone:"Resetováno",
+    uploadPhoto:"Nahrát / vyfotit", uploading:"Nahrávám…", uploadErr:"Nahrání selhalo — zkontroluj připojení.",
+    photoHint:"Vyfoť to na prohlídce, nebo níže vlož URL obrázků.",
+    contactedLabel:"Kontaktováno?", contactedEmail:"Kontaktováno e-mailem", contactedCall:"Kontaktováno telefonem",
+    syncSynced:"Synchronizováno", syncLocal:"Jen lokálně", syncSaving:"Ukládám…", syncOffline:"Offline", syncConnecting:"Připojuji…",
     status:{tosee:"K prohlídce",seen:"Prohlédnuto",short:"Užší výběr",closing:"Finišuje",reject:"Zamítnuto"},
     crit:{
       price:["Cena a hodnota","Cena"], size:["Velikost a dispozice","Velikost"], loc:["Lokalita a dojíždění","Lokalita"],
@@ -630,6 +670,8 @@ function normalizeListing(l){
   }
   if(l.notes.karl==null) l.notes.karl="";
   if(l.notes.martin==null) l.notes.martin="";
+  if(!l.contacted || typeof l.contacted!=="object") l.contacted={email:false,call:false};
+  l.contacted.email=!!l.contacted.email; l.contacted.call=!!l.contacted.call;
   return l;
 }
 function freshState(){
@@ -640,8 +682,14 @@ function freshState(){
   });
   return s;
 }
+/* ---------- Cloud (Supabase) config + shared vars ---------- */
+const SUPA_URL="https://foeeivsbbgruimbhsoib.supabase.co";
+const SUPA_KEY="sb_publishable_X4yFi_YWak9x9xB5cGSoeQ_TJY_he1F";
+let supa=null, spaceId=null, cloudOn=false, applyingRemote=false, pushTimer=null, realtimeChan=null;
+const myId = Math.random().toString(36).slice(2)+Date.now().toString(36);
+
 function load(){try{return JSON.parse(localStorage.getItem("househunt"))}catch(e){return null}}
-function save(){localStorage.setItem("househunt",JSON.stringify(state));renderStats();}
+function save(){localStorage.setItem("househunt",JSON.stringify(state));renderStats(); if(!applyingRemote) cloudPush();}
 
 let state = load();
 if(!state){ state=freshState(); }
@@ -677,6 +725,7 @@ function sorted(list){
   return arr;
 }
 function hasNotes(l){return (l.notes&&(l.notes.karl||l.notes.martin))?true:false;}
+function contactedHtml(l){const c=l.contacted||{};let s="";if(c.email)s+=`<span class="cbadge" title="${esc(t("contactedEmail"))}">✉️</span>`;if(c.call)s+=`<span class="cbadge" title="${esc(t("contactedCall"))}">📞</span>`;return s;}
 
 /* ============================================================
    i18n application
@@ -697,6 +746,7 @@ function applyI18n(){
   $("#newCrit").placeholder = LANG==="cz"?"např. Pracovna, tichá ulice…":"e.g. Home office, quiet street…";
   $("#importText").placeholder = LANG==="cz"?"Sem vlož exportovaný JSON nebo odkaz…":"Paste exported JSON or share link here…";
   updateNotePlaceholder();
+  setSync(syncState);
 }
 function setLang(l){
   LANG=l; localStorage.setItem("hh_lang",l);
@@ -879,6 +929,7 @@ function renderCards(root){
         <div class="pills">
           <span class="pill" style="background:${col}1a;color:${col}"><span class="dot" style="background:${col}"></span>${esc(statusLabel(l.status))}</span>
           ${hasNotes(l)?`<span class="notemark">📝 ${esc(t("noteBy"))}</span>`:""}
+          ${contactedHtml(l)}
         </div>
       </div>`;
     wrap.appendChild(card);
@@ -930,7 +981,7 @@ function renderBoard(root){
     items.forEach(l=>{
       const s=scoreOf(l);
       const m=document.createElement("div"); m.className="mini"; m.draggable=true; m.dataset.id=l.id;
-      m.innerHTML=`<span class="sc" style="color:${scoreColor(s.pct)}">${s.pct==null?"—":s.pct}</span><b>${esc(tx(l.title)||"—")}</b><div class="m">${esc(tx(l.loc)||"")}</div>`;
+      m.innerHTML=`<span class="sc" style="color:${scoreColor(s.pct)}">${s.pct==null?"—":s.pct}</span><b>${esc(tx(l.title)||"—")}</b><div class="m">${esc(tx(l.loc)||"")}</div>${(hasNotes(l)||l.contacted&&(l.contacted.email||l.contacted.call))?`<div class="m" style="margin-top:5px">${hasNotes(l)?"📝 ":""}${contactedHtml(l)}</div>`:""}`;
       m.onclick=()=>{if(!m._drag)openListing(l.id);};
       col.appendChild(m);
     });
@@ -1002,6 +1053,9 @@ function openListing(id){
   // notes (per person)
   noteBuf={karl:(l.notes&&l.notes.karl)||"",martin:(l.notes&&l.notes.martin)||""};
   noteWho="karl"; setNoteTab("karl");
+  // contacted checkboxes
+  const cd=l.contacted||{}; $("#c_email").checked=!!cd.email; $("#c_call").checked=!!cd.call;
+  refreshCheckline();
   // rating
   const tmp=clone(l.scores||{});
   $("#rateList").innerHTML=activeCrit().map(c=>`
@@ -1012,23 +1066,56 @@ function openListing(id){
       const cid=r.dataset.cid,n=+b.dataset.n;
       if(tmp[cid]===n){delete tmp[cid];}else{tmp[cid]=n;}
       r.querySelectorAll("button").forEach(x=>x.classList.toggle("on",tmp[cid]>=+x.dataset.n));
+      scheduleAutoSave();
     });
   });
-  $("#f_photos").oninput=updatePhotoPrev; updatePhotoPrev();
+  $("#f_photos").oninput=()=>{updatePhotoPrev();scheduleAutoSave();}; updatePhotoPrev();
   openOverlay("listingOverlay");
-  $("#saveListing").onclick=()=>{
+
+  // collect current form into a listing data object
+  function collect(){
     noteBuf[noteWho]=$("#f_notes").value; // capture current tab
     const photos=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
-    const data={title:$("#f_title").value.trim(),loc:$("#f_loc").value.trim(),url:$("#f_url").value.trim(),
+    return {title:$("#f_title").value.trim(),loc:$("#f_loc").value.trim(),url:$("#f_url").value.trim(),
       price:$("#f_price").value.trim(),size:$("#f_size").value.trim(),desc:$("#f_desc").value.trim(),
       notes:{karl:noteBuf.karl.trim(),martin:noteBuf.martin.trim()},
       photos,status:sel.value,scores:tmp,
+      contacted:{email:$("#c_email").checked,call:$("#c_call").checked},
       contact:{agency:$("#f_cagency").value.trim(),name:$("#f_cname").value.trim(),phone:$("#f_cphone").value.trim(),email:$("#f_cemail").value.trim()}};
-    if(editingId){Object.assign(state.listings.find(x=>x.id===editingId),data);}
-    else{state.listings.push(normalizeListing(Object.assign({id:uid()},data)));}
-    save();render();closeOverlays();toast(t("saved"));
+  }
+  function commit(close){
+    const data=collect();
+    if(editingId){ Object.assign(state.listings.find(x=>x.id===editingId),data); }
+    else{ const n=normalizeListing(Object.assign({id:uid()},data)); state.listings.push(n); editingId=n.id; $("#deleteListing").style.display="inline-flex"; $("#lmTitle").textContent=t("editTitle"); }
+    save();
+    if(close){ render(); closeOverlays(); toast(t("saved")); } else { renderStats(); }
+  }
+  // auto-save while editing existing listings (so field notes/photos are never lost)
+  currentAutoSave=()=>{ if(editingId) commit(false); };
+
+  // photo upload
+  $("#photoUploadBtn").onclick=()=>$("#photoUpload").click();
+  $("#photoUpload").onchange=async(e)=>{
+    const files=e.target.files; if(!files||!files.length)return;
+    const btn=$("#photoUploadBtn"); const html=btn.innerHTML; btn.disabled=true; btn.textContent="⏳ "+t("uploading");
+    try{
+      const urls=await uploadPhotos(files);
+      const cur=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+      $("#f_photos").value=cur.concat(urls).join("\n");
+      updatePhotoPrev(); commit(false); toast(t("saved"));
+    }catch(err){ console.warn(err); toast(t("uploadErr")); }
+    finally{ btn.disabled=false; btn.innerHTML=html; e.target.value=""; }
   };
+
+  $("#saveListing").onclick=()=>commit(true);
   $("#deleteListing").onclick=()=>{if(confirm(t("confirmDelete"))){state.listings=state.listings.filter(x=>x.id!==editingId);save();render();closeOverlays();}};
+}
+let currentAutoSave=null, autoSaveTimer=null;
+function scheduleAutoSave(){ if(!currentAutoSave)return; clearTimeout(autoSaveTimer); autoSaveTimer=setTimeout(()=>currentAutoSave&&currentAutoSave(),600); }
+function refreshCheckline(){
+  const e=$("#c_email"),c=$("#c_call");
+  $("#c_email_line").classList.toggle("on",e&&e.checked);
+  $("#c_call_line").classList.toggle("on",c&&c.checked);
 }
 function setNoteTab(who){
   noteBuf[noteWho]=$("#f_notes").value!==undefined&&noteWho?($("#f_notes").value):noteBuf[noteWho];
@@ -1039,7 +1126,11 @@ function setNoteTab(who){
 $$(".notetab").forEach(b=>b.onclick=()=>{noteBuf[noteWho]=$("#f_notes").value;setNoteTab(b.dataset.note);});
 function updatePhotoPrev(){
   const urls=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
-  $("#photoPrev").innerHTML=urls.map(u=>`<div class="pe"><img src="${esc(u)}"></div>`).join("");
+  $("#photoPrev").innerHTML=urls.map((u,i)=>`<div class="pe"><img src="${esc(u)}"><button type="button" class="pdel" data-i="${i}" title="✕">×</button></div>`).join("");
+  $$("#photoPrev .pdel").forEach(b=>b.onclick=()=>{
+    const arr=$("#f_photos").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    arr.splice(+b.dataset.i,1); $("#f_photos").value=arr.join("\n"); updatePhotoPrev(); scheduleAutoSave();
+  });
 }
 
 /* ============================================================
@@ -1093,8 +1184,13 @@ function doExport(){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="house-hunt-data.json";a.click();
 }
 async function doShare(){
-  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(payload()))));
-  const url=location.origin+location.pathname+"#d="+enc;
+  let url;
+  if(cloudOn && spaceId){
+    url=location.origin+location.pathname+"?space="+spaceId;   // opens the same live cloud space
+  }else{
+    const enc=btoa(unescape(encodeURIComponent(JSON.stringify(payload()))));
+    url=location.origin+location.pathname+"#d="+enc;           // offline fallback: data-in-link
+  }
   try{await navigator.clipboard.writeText(url);toast(t("shareCopied"));}
   catch(e){prompt(t("shareFail"),url);}
 }
@@ -1130,6 +1226,127 @@ function tryLoadHash(){
 }
 
 /* ============================================================
+   Cloud sync (Supabase) — offline-first, last-write-wins
+============================================================ */
+function uuidv4(){
+  if(crypto&&crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0,v=c==="x"?r:(r&0x3|0x8);return v.toString(16);});
+}
+function getSpaceId(){
+  const url=new URL(location.href);
+  let sid=url.searchParams.get("space");
+  if(!sid && location.hash.startsWith("#s=")) sid=location.hash.slice(3);
+  if(sid){ localStorage.setItem("hh_space",sid); }
+  else { sid=localStorage.getItem("hh_space"); }
+  if(!sid){ sid=uuidv4(); localStorage.setItem("hh_space",sid); }
+  // tidy the URL (keep it on the same space via localStorage)
+  if(url.searchParams.get("space")||location.hash.startsWith("#s=")){
+    history.replaceState(null,"",location.pathname);
+  }
+  return sid;
+}
+let syncState="off";
+function setSync(s){
+  syncState=s;
+  const pill=$("#syncPill"); if(!pill) return;
+  pill.className="syncpill "+s;
+  const map={synced:"syncSynced",saving:"syncSaving",connecting:"syncConnecting",offline:"syncOffline",off:"syncLocal"};
+  const txt=t(map[s]||"syncLocal");
+  $("#syncTxt").textContent=txt; pill.title=txt;
+}
+function cloudData(){ return {criteria:state.criteria, listings:state.listings, seededUrls:state.seededUrls, _w:myId}; }
+function applyRemote(rd){
+  if(!rd) return;
+  applyingRemote=true;
+  try{
+    if(Array.isArray(rd.listings)) state.listings=rd.listings.map(normalizeListing);
+    if(Array.isArray(rd.criteria)) state.criteria=rd.criteria;
+    if(Array.isArray(rd.seededUrls)) state.seededUrls=rd.seededUrls;
+    localStorage.setItem("househunt",JSON.stringify(state));
+    render();
+  }finally{ applyingRemote=false; }
+}
+function cloudPush(){
+  if(!cloudOn) return;
+  clearTimeout(pushTimer);
+  setSync("saving");
+  pushTimer=setTimeout(cloudPushNow,700);
+}
+async function cloudPushNow(){
+  if(!supa||!spaceId||!cloudOn) return;
+  try{
+    const {error}=await supa.from("spaces").upsert({id:spaceId,data:cloudData(),updated_at:new Date().toISOString()});
+    if(error) throw error;
+    setSync("synced");
+  }catch(e){ console.warn("cloud push failed:",e.message||e); setSync("offline"); }
+}
+function subscribeRealtime(){
+  try{
+    if(realtimeChan) supa.removeChannel(realtimeChan);
+    realtimeChan=supa.channel("space-"+spaceId)
+      .on("postgres_changes",{event:"*",schema:"public",table:"spaces",filter:"id=eq."+spaceId},payload=>{
+        const rd=payload.new&&payload.new.data;
+        if(!rd || rd._w===myId) return;   // ignore our own echo
+        applyRemote(rd);
+      })
+      .subscribe();
+  }catch(e){ console.warn("realtime subscribe failed:",e.message||e); }
+}
+async function initCloud(){
+  if(!window.supabase||!window.supabase.createClient){ setSync("off"); return; }
+  try{
+    spaceId=getSpaceId();
+    supa=window.supabase.createClient(SUPA_URL,SUPA_KEY);
+    setSync("connecting");
+    const {data,error}=await supa.from("spaces").select("data").eq("id",spaceId).maybeSingle();
+    if(error) throw error;
+    cloudOn=true;
+    if(data&&data.data&&Array.isArray(data.data.listings)){ applyRemote(data.data); }
+    else { await cloudPushNow(); }   // first time: seed the cloud with our local state
+    subscribeRealtime();
+    setSync("synced");
+  }catch(e){ console.warn("Cloud unavailable — staying local:",e.message||e); cloudOn=false; setSync("off"); }
+}
+
+/* ---------- Photo upload + compression ---------- */
+function compressImage(file,max=1600,q=0.82){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{ const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>max||h>max){const s=Math.min(max/w,max/h);w=Math.round(w*s);h=Math.round(h*s);}
+        const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+        cv.getContext("2d").drawImage(img,0,0,w,h);
+        cv.toBlob(b=>b?res(b):rej(new Error("compress failed")),"image/jpeg",q);
+      };
+      img.onerror=rej; img.src=fr.result;
+    };
+    fr.onerror=rej; fr.readAsDataURL(file);
+  });
+}
+function blobToDataURL(b){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});}
+async function uploadPhotos(fileList){
+  const files=[...fileList].filter(f=>f.type&&f.type.startsWith("image/"));
+  const urls=[];
+  for(const f of files){
+    let blob; try{ blob=await compressImage(f); }catch(e){ blob=f; }
+    let url=null;
+    if(cloudOn&&supa){
+      try{
+        const path=spaceId+"/"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+".jpg";
+        const {error}=await supa.storage.from("photos").upload(path,blob,{contentType:"image/jpeg",upsert:false});
+        if(error) throw error;
+        url=supa.storage.from("photos").getPublicUrl(path).data.publicUrl;
+      }catch(e){ console.warn("photo upload failed, storing locally:",e.message||e); }
+    }
+    if(!url) url=await blobToDataURL(blob);   // offline / no-cloud fallback
+    urls.push(url);
+  }
+  return urls;
+}
+
+/* ============================================================
    Toast
 ============================================================ */
 let toastTimer=null;
@@ -1156,9 +1373,18 @@ $("#m_import").onclick=()=>{closeOverlays();$("#importText").value="";openOverla
 $("#m_reset").onclick=doReset;
 $$("#langToggle button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
+// auto-save listing edits (existing listings) as fields change
+$("#listingOverlay .mbody").addEventListener("input",scheduleAutoSave);
+$("#c_email").addEventListener("change",()=>{refreshCheckline();scheduleAutoSave();});
+$("#c_call").addEventListener("change",()=>{refreshCheckline();scheduleAutoSave();});
+$("#f_status").addEventListener("change",scheduleAutoSave);
+$("#syncPill").onclick=()=>{ if(cloudOn) doShare(); else toast(t("syncLocal")); };
+
 applyI18n();
 tryLoadHash();
 render();
+setSync("off");
+initCloud();
 </script>
 </body>
 </html>
